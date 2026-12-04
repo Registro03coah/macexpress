@@ -87,11 +87,11 @@
       <!-- VISTA 1: INICIAR SESIÓN -->
       <form id="login-form" class="p-5 space-y-3.5">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Usuario o Cuenta Especial</label>
-          <input id="login-username" type="text" required placeholder="Ej. usuario, 050351, vocal, admin"
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Usuario</label>
+          <input id="login-username" type="text" required placeholder="Ingresa tu usuario..."
                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none" />
           <p class="text-[11px] text-slate-500 mt-1">
-            Cuentas base: <span class="font-mono-code font-bold">admin</span> (clave <span class="font-mono-code font-bold">admin2026</span>) · <span class="font-mono-code font-bold">vocal</span> (clave <span class="font-mono-code font-bold">vocal2026</span>) o tu usuario registrado.
+            Ingresa con tu usuario registrado o cuenta institucional asignada.
           </p>
         </div>
 
@@ -720,7 +720,6 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Usuario en sesión: { username, name, role: 'ADMIN' | 'VOCAL' | 'USER', adscription: '050351' | '050353' | '050354' | 'JUNTA' | 'ALL' }
     let sessionUser = null;
     let usersList = [];
     let shipmentsList = [];
@@ -741,7 +740,6 @@
     async function initFirebase() {
       try {
         await signInAnonymously(auth);
-        // Sembrar cuentas base si no existen
         for (const u of DEFAULT_SYSTEM_USERS) {
           const uRef = doc(db, "macsend_users", u.id);
           const snap = await getDoc(uRef);
@@ -765,7 +763,6 @@
     }
     initFirebase();
 
-    // VISTAS LOGIN / REGISTRO / RECUPERAR
     window.switchAuthView = function(view) {
       ["login", "register", "forgot"].forEach(v => {
         document.getElementById(`${v}-form`).classList.add("hidden");
@@ -776,7 +773,6 @@
       document.getElementById(`auth-tab-${view}`).className = "py-2 rounded-lg bg-sky-600 text-white";
     };
 
-    // INICIAR SESIÓN
     document.getElementById("login-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const uname = document.getElementById("login-username").value.trim().toLowerCase();
@@ -794,7 +790,6 @@
       }
     });
 
-    // REGISTRO DE USUARIO (CASADO CON MÓDULO O JUNTA)
     document.getElementById("register-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fb = document.getElementById("reg-feedback");
@@ -823,7 +818,6 @@
       fb.classList.remove("hidden");
     });
 
-    // RECUPERAR CONTRASEÑA SIN CORREO
     document.getElementById("forgot-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fb = document.getElementById("forgot-feedback");
@@ -895,7 +889,6 @@
       listenAllData();
     }
 
-    // Poblar listado de personas registradas para envío individual
     function populateRegisteredPeopleSelect() {
       const sel = document.getElementById("send-dest-person");
       if (!sel) return;
@@ -903,7 +896,6 @@
         usersList.map(u => `<option value="${u.username}">${u.name} (@${u.username} · ${u.adscription})</option>`).join("");
     }
 
-    // Escuchar envíos, huellas y avisos al admin
     function listenAllData() {
       onSnapshot(query(collection(db, "macsend_shipments"), orderBy("createdAt", "desc")), (snap) => {
         shipmentsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -923,20 +915,17 @@
       });
     }
 
-    // Determinar si un envío es visible / relevante para el usuario actual
     function isShipmentForUser(item) {
       if (!sessionUser) return false;
       if (sessionUser.role === "ADMIN" || sessionUser.role === "VOCAL") return true;
       if (item.targetMode === "PERSONA") {
         return item.destPerson === sessionUser.username || item.senderUsername === sessionUser.username;
       }
-      // Si es dirigido a un módulo: todos los casados con ese módulo o el origen lo ven
       return item.destMac === sessionUser.adscription || item.originMac === sessionUser.adscription;
     }
 
     function updateCountersAndNotifications() {
       if (!sessionUser) return;
-      // Pendientes de recibir para este usuario
       const pendingForMe = shipmentsList.filter(item => {
         if (item.status !== "ENVIADO") return false;
         if (sessionUser.role === "ADMIN" || sessionUser.role === "VOCAL") return true;
@@ -945,7 +934,6 @@
       });
       document.getElementById("pending-count-num").textContent = pendingForMe.length;
 
-      // Notificaciones de envíos nuevos, recibidos o cancelados
       const notifBox = document.getElementById("notifications-container");
       const relevant = shipmentsList.filter(isShipmentForUser).slice(0, 3);
       notifBox.innerHTML = relevant.map(item => {
@@ -981,7 +969,6 @@
       }).join("");
     }
 
-    // NAVEGACIÓN DE PESTAÑAS
     window.switchTab = function(tab) {
       ["enviar", "recibir", "bitacora", "huellas", "config"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add("hidden");
@@ -992,7 +979,6 @@
       if (tab === "enviar") document.getElementById("send-datetime").value = getNowISO();
     };
 
-    // SELECCIÓN DE LOS 3 APARTADOS CON ICONOS
     window.selectCategory = function(cat) {
       document.getElementById("send-category").value = cat;
       ["Credenciales", "Documentos", "Paqueteria"].forEach(c => {
@@ -1007,7 +993,6 @@
         }
       });
 
-      // Ajustar required según categoría activa
       document.getElementById("cred-lot").required = (cat === "Credenciales");
       document.getElementById("cred-prod").required = (cat === "Credenciales");
       document.getElementById("cred-qty").required = (cat === "Credenciales");
@@ -1016,7 +1001,6 @@
       document.getElementById("pkg-desc").required = (cat === "Paqueteria");
     };
 
-    // MODO DESTINATARIO: MÓDULO VS PERSONA REGISTRADA
     window.setTargetMode = function(mode) {
       document.getElementById("send-target-mode").value = mode;
       const btnMac = document.getElementById("target-mode-mac");
@@ -1034,7 +1018,6 @@
       }
     };
 
-    // ESCÁNER CÁMARA Y CÓDIGO DE BARRAS
     document.getElementById("btn-toggle-scanner").addEventListener("click", async () => {
       const box = document.getElementById("scanner-container");
       box.classList.remove("hidden");
@@ -1081,7 +1064,6 @@
       applyBarcode(sample);
     });
 
-    // GUARDAR NUEVO ENVÍO
     document.getElementById("send-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const cat = document.getElementById("send-category").value;
@@ -1139,7 +1121,6 @@
       openSingleGuideModal({ id: ref.id, ...payload });
     });
 
-    // PENDIENTES DE RECIBIR Y CHECK-IN
     function renderPendingReceives() {
       const box = document.getElementById("pending-receive-list");
       const list = shipmentsList.filter(item => {
@@ -1252,7 +1233,6 @@
       closeCheckinCard();
     });
 
-    // BITÁCORA CON 3 COLORES DE ALTO CONTRASTE (AZUL / AMARILLO / ROJO)
     function statusBadgeHTML(status) {
       if (status === "ENVIADO") {
         return `<span class="px-2.5 py-0.5 rounded-md bg-blue-700 text-white text-[11px] font-extrabold tracking-wide">ENVIADO</span>`;
@@ -1383,7 +1363,6 @@
       document.getElementById("print-modal").classList.remove("hidden");
     }
 
-    // Imprimir reporte completo (Vocalía / Admin / Bitácora)
     window.printBitacoraReport = function() {
       const visible = shipmentsList.filter(isShipmentForUser);
       const rowsHTML = visible.map(i => `
@@ -1414,7 +1393,6 @@
       document.getElementById("print-modal").classList.remove("hidden");
     };
 
-    // ADMIN EDITAR / BORRAR
     window.openAdminEdit = function(id) {
       if (sessionUser.role !== "ADMIN") return;
       const item = shipmentsList.find(s => s.id === id);
@@ -1445,7 +1423,6 @@
       }
     };
 
-    // HUELLAS CELULAR
     document.getElementById("btn-capture-fp").addEventListener("click", async () => {
       const name = document.getElementById("fp-name").value.trim();
       if (!name) { alert("Escribe el nombre del funcionario."); return; }
@@ -1497,7 +1474,6 @@
       `).join("");
     }
 
-    // AVISOS AL ADMIN PARA BORRAR O CAMBIAR
     document.getElementById("admin-request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "macsend_admin_requests"), {
@@ -1534,7 +1510,6 @@
       if (sessionUser.role === "ADMIN") await deleteDoc(doc(db, "macsend_admin_requests", id));
     };
 
-    // CAMBIO CONTRASEÑA PROPIA Y PANEL ADMIN
     document.getElementById("own-pass-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const np = document.getElementById("own-new-pass").value.trim();
@@ -1570,7 +1545,6 @@
       }
     };
 
-    // EXPORTAR CSV
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Fecha_Salida", "Entrego", "Fecha_Recepcion", "Recibio"];
       const rows = shipmentsList.filter(isShipmentForUser).map(s => [
