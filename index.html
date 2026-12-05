@@ -235,7 +235,7 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" onclick="openAdminRequestModal()"
+          <button type="button" id="btn-header-request" onclick="openAdminRequestModal()"
                   class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#2B2D31] border border-amber-400 text-[11px] font-extrabold shadow-sm">
             Solicitar Cambio / Borrado
           </button>
@@ -250,6 +250,22 @@
         </div>
       </div>
     </header>
+
+    <!-- BANDEJA DE MENSAJES NUEVOS PARA EL ADMINISTRADOR -->
+    <div id="admin-feed-banner" class="hidden mx-3 mt-3 bg-white rounded-2xl p-3.5 border-2 border-[#D5007F] shadow-sm space-y-2 no-print">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#D5007F] text-white text-[10px] font-extrabold uppercase">
+            Mensajes Nuevos: <span id="admin-unread-count" class="font-mono-code">0</span>
+          </span>
+          <h4 class="text-xs font-extrabold text-[#2B2D31]">Actividad de Envíos y Recepciones en Tiempo Real</h4>
+        </div>
+        <button type="button" onclick="markAllAdminFeedRead()" class="text-[11px] font-bold text-[#D5007F] hover:underline">
+          Marcar leídos
+        </button>
+      </div>
+      <div id="admin-feed-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+    </div>
 
     <div id="notifications-container" class="mx-3 mt-3 space-y-2 no-print"></div>
 
@@ -466,14 +482,14 @@
       <section id="tab-recibir" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200">
           <h3 class="text-base font-extrabold text-[#2B2D31]">Envíos Pendientes de Recibir</h3>
-          <p class="text-xs text-zinc-500 mb-3">Haz check-in de lo que llegó y cierra la recepción con tu huella o NIP</p>
+          <p class="text-xs text-zinc-500 mb-3">Revisa lo que llegó: puedes aceptar completo, aceptar con comentarios/faltantes o rechazar</p>
           <div id="pending-receive-list" class="space-y-2.5"></div>
         </div>
 
         <div id="receive-checkin-card" class="hidden bg-white rounded-2xl p-4 shadow-md border-2 border-[#D5007F] space-y-3.5">
           <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
             <div>
-              <span class="px-2 py-0.5 rounded bg-[#FDF2F8] text-[#D5007F] text-[10px] font-extrabold uppercase">Check-In y Cierre de Recepción</span>
+              <span class="px-2 py-0.5 rounded bg-[#FDF2F8] text-[#D5007F] text-[10px] font-extrabold uppercase">Check-In y Dictamen de Recepción</span>
               <h4 id="rec-guide-title" class="text-sm font-extrabold text-[#2B2D31] mt-0.5">GUIA-0000</h4>
             </div>
             <button type="button" onclick="closeCheckinCard()" class="text-xs font-bold text-zinc-500 hover:text-[#2B2D31]">Cancelar</button>
@@ -484,16 +500,51 @@
           <form id="receive-checkin-form" class="space-y-3">
             <input type="hidden" id="rec-doc-id" />
 
-            <div class="p-3 rounded-xl bg-[#FDF2F8]/70 border border-[#D5007F]/30 space-y-2">
+            <!-- DICTAMEN DE RECEPCIÓN: TODO BIEN / CON COMENTARIOS-FALTANTES / NEGAR-RECHAZAR -->
+            <div class="space-y-2">
+              <label class="block text-xs font-extrabold text-[#2B2D31]">1. Dictamen del Paquete / Envío *</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" id="dictamen-btn-ACEPTADO" onclick="selectReceptionDecision('ACEPTADO')"
+                        class="p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold text-left">
+                  ✓ Aceptar Completo (Todo OK)
+                </button>
+                <button type="button" id="dictamen-btn-INCIDENCIA" onclick="selectReceptionDecision('INCIDENCIA')"
+                        class="p-2.5 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-800 text-xs font-extrabold text-left">
+                  ⚠ Aceptar con Comentarios / Faltantes
+                </button>
+                <button type="button" id="dictamen-btn-RECHAZADO" onclick="selectReceptionDecision('RECHAZADO')"
+                        class="p-2.5 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-800 text-xs font-extrabold text-left">
+                  ✕ Negar / Rechazar Envío
+                </button>
+              </div>
+              <input type="hidden" id="rec-decision" value="ACEPTADO" />
+            </div>
+
+            <!-- VERIFICACIÓN FÍSICA (OBLIGATORIA SOLO CUANDO ES ACEPTADO COMPLETO) -->
+            <div id="rec-ok-checks" class="p-3 rounded-xl bg-[#FDF2F8]/70 border border-[#D5007F]/30 space-y-2">
               <p class="text-xs font-extrabold text-[#2B2D31]">Check-In de Verificación Física</p>
               <label class="flex items-center gap-2 text-xs font-semibold text-zinc-800 cursor-pointer">
-                <input id="chk-package-ok" type="checkbox" required class="w-4 h-4 rounded accent-[#D5007F]" />
+                <input id="chk-package-ok" type="checkbox" class="w-4 h-4 rounded accent-[#D5007F]" />
                 <span>Confirmo que el paquete/lote/documento llegó físicamente sin violación</span>
               </label>
               <label class="flex items-center gap-2 text-xs font-semibold text-zinc-800 cursor-pointer">
-                <input id="chk-qty-ok" type="checkbox" required class="w-4 h-4 rounded accent-[#D5007F]" />
+                <input id="chk-qty-ok" type="checkbox" class="w-4 h-4 rounded accent-[#D5007F]" />
                 <span>Confirmo que la cantidad / descripción coincide con lo enviado</span>
               </label>
+            </div>
+
+            <!-- COMENTARIOS / FALTANTES / MOTIVO DE RECHAZO -->
+            <div id="rec-notes-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+              <label id="rec-notes-label" class="block text-xs font-extrabold text-amber-950">
+                Detalle de Faltantes / Comentarios *
+              </label>
+              <div id="rec-incident-tags" class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="appendIncidentNote('Faltaron credenciales/piezas')" class="px-2 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-950">+ Faltan piezas</button>
+                <button type="button" onclick="appendIncidentNote('Empaque abierto o maltratado')" class="px-2 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-950">+ Empaque maltratado</button>
+                <button type="button" onclick="appendIncidentNote('Lote o cantidad no coincide con la guía')" class="px-2 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-bold text-amber-950">+ No coincide guía</button>
+              </div>
+              <textarea id="rec-notes" rows="2" placeholder="Describe qué no llegó, qué llegó mal o por qué se niega la recepción..."
+                        class="w-full rounded-xl border border-amber-400 bg-white px-3 py-2 text-xs text-zinc-900"></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -510,8 +561,8 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre de Quien Recibe y Cierra *</label>
-              <input id="rec-receiver-name" type="text" required placeholder="Nombre completo de quien recibe"
+              <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre de Quien Revisa / Recibe y Cierra *</label>
+              <input id="rec-receiver-name" type="text" required placeholder="Nombre completo de quien cierra"
                      class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm" />
             </div>
 
@@ -534,7 +585,7 @@
 
             <button type="submit" id="btn-close-reception" disabled
                     class="w-full rounded-xl bg-[#D5007F] disabled:bg-zinc-300 disabled:text-zinc-500 text-white font-extrabold py-3.5 text-sm shadow">
-              Cerrar Recepción y Notificar Envío
+              Guardar Dictamen y Notificar
             </button>
           </form>
         </div>
@@ -546,7 +597,12 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-extrabold text-[#2B2D31]">Bitácora de Envíos y Recepciones</h3>
-              <p class="text-xs text-zinc-500">Estados: <span class="font-bold text-blue-700">Enviado (Azul)</span> · <span class="font-bold text-yellow-700">Recibido (Amarillo)</span> · <span class="font-bold text-red-700">Cancelado (Rojo)</span></p>
+              <p class="text-xs text-zinc-500">
+                <span class="font-bold text-blue-700">Enviado</span> ·
+                <span class="font-bold text-yellow-700">Recibido OK</span> ·
+                <span class="font-bold text-amber-700">Con Comentarios</span> ·
+                <span class="font-bold text-red-700">Rechazado / Cancelado</span>
+              </p>
             </div>
             <div class="flex gap-2">
               <button type="button" onclick="printBitacoraReport()" class="px-3 py-2 rounded-xl bg-[#2B2D31] hover:bg-[#1E1F23] text-white text-xs font-bold">
@@ -562,7 +618,9 @@
             <select id="filter-status" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
               <option value="ALL">Todos los Estados</option>
               <option value="ENVIADO">Enviado (Azul)</option>
-              <option value="RECIBIDO">Recibido (Amarillo)</option>
+              <option value="RECIBIDO">Recibido OK (Amarillo)</option>
+              <option value="RECIBIDO_INCIDENCIA">Recibido con Comentarios</option>
+              <option value="RECHAZADO">Rechazado / Negado (Rojo)</option>
               <option value="CANCELADO">Cancelado (Rojo)</option>
             </select>
             <select id="filter-category" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
@@ -638,7 +696,7 @@
 
     <!-- BARRA INFERIOR MÓVIL -->
     <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-zinc-200 shadow-lg no-print">
-      <div class="max-w-4xl mx-auto grid grid-cols-5 text-[11px] font-bold text-zinc-500">
+      <div id="bottom-nav-grid" class="max-w-4xl mx-auto grid grid-cols-5 text-[11px] font-bold text-zinc-500">
         <button onclick="switchTab('enviar')" id="nav-enviar" class="py-2.5 flex flex-col items-center gap-1 text-[#D5007F]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
           <span>Enviar</span>
@@ -720,7 +778,9 @@
           <label class="font-bold text-[#2B2D31] block mb-1">Estado</label>
           <select id="edit-doc-status" class="w-full rounded-lg border border-zinc-300 px-3 py-2 font-bold">
             <option value="ENVIADO">ENVIADO (Azul)</option>
-            <option value="RECIBIDO">RECIBIDO (Amarillo)</option>
+            <option value="RECIBIDO">RECIBIDO OK (Amarillo)</option>
+            <option value="RECIBIDO_INCIDENCIA">RECIBIDO CON COMENTARIOS (Ámbar)</option>
+            <option value="RECHAZADO">RECHAZADO / NEGADO (Rojo)</option>
             <option value="CANCELADO">CANCELADO (Rojo)</option>
           </select>
         </div>
@@ -731,6 +791,10 @@
         <div>
           <label class="font-bold text-[#2B2D31] block mb-1">Cantidad</label>
           <input id="edit-doc-qty" type="number" class="w-full rounded-lg border border-zinc-300 px-3 py-2 font-mono-code" />
+        </div>
+        <div>
+          <label class="font-bold text-[#2B2D31] block mb-1">Comentarios / Incidencias / Rechazo</label>
+          <textarea id="edit-doc-notes" rows="2" class="w-full rounded-lg border border-zinc-300 px-3 py-2"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="document.getElementById('admin-edit-modal').classList.add('hidden')" class="px-3 py-2 rounded-lg bg-zinc-200 font-bold">Cancelar</button>
@@ -787,6 +851,7 @@
     let shipmentsList = [];
     let fingerprintsList = [];
     let adminRequestsList = [];
+    let adminFeedList = [];
     let html5QrCode = null;
     let tempFpId = null;
     let bioVerifiedLabel = "";
@@ -873,6 +938,21 @@
         listenAllData();
       }
     });
+
+    async function pushAdminMessage(kind, guideCode, summary, detail = "") {
+      try {
+        await addDoc(collection(db, "macsend_admin_feed"), {
+          kind,
+          guideCode,
+          summary,
+          detail,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.warn("No se pudo enviar aviso al feed admin:", err);
+      }
+    }
 
     // Inicializar paquetes de credenciales
     window.addCredentialPackageRow = function(lot = "", prod = "", qty = "") {
@@ -1068,6 +1148,22 @@
       return u ? u.name : username;
     }
 
+    function applyRoleLayout() {
+      const isAdmin = sessionUser.role === "ADMIN";
+      document.getElementById("nav-enviar").classList.toggle("hidden", isAdmin);
+      document.getElementById("nav-recibir").classList.toggle("hidden", isAdmin);
+      document.getElementById("header-pending-counter").classList.toggle("hidden", isAdmin);
+      document.getElementById("btn-header-request").classList.toggle("hidden", isAdmin);
+      document.getElementById("admin-feed-banner").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-users-panel").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-requests-panel").classList.toggle("hidden", !isAdmin);
+
+      const navGrid = document.getElementById("bottom-nav-grid");
+      navGrid.className = isAdmin
+        ? "max-w-4xl mx-auto grid grid-cols-3 text-[11px] font-bold text-zinc-500"
+        : "max-w-4xl mx-auto grid grid-cols-5 text-[11px] font-bold text-zinc-500";
+    }
+
     function enterApp() {
       document.getElementById("auth-screen").classList.add("hidden");
       document.getElementById("app-screen").classList.remove("hidden");
@@ -1075,7 +1171,7 @@
       const badge = document.getElementById("header-role-badge");
       const sub = document.getElementById("header-user-sub");
       if (sessionUser.role === "ADMIN") {
-        badge.textContent = "ADMIN";
+        badge.textContent = "ADMIN · SUPERVISIÓN TOTAL";
       } else if (sessionUser.role === "VOCAL") {
         badge.textContent = "VOCALÍA";
       } else {
@@ -1083,17 +1179,17 @@
       }
       sub.textContent = sessionUser.name;
 
+      applyRoleLayout();
+
       if (sessionUser.adscription && sessionUser.adscription !== "ALL") {
         document.getElementById("send-origin").value = sessionUser.adscription;
       }
 
       if (sessionUser.role === "ADMIN") {
-        document.getElementById("admin-users-panel").classList.remove("hidden");
-        document.getElementById("admin-requests-panel").classList.remove("hidden");
         renderAdminUsersPanel();
+        switchTab("bitacora");
       } else {
-        document.getElementById("admin-users-panel").classList.add("hidden");
-        document.getElementById("admin-requests-panel").classList.add("hidden");
+        switchTab("enviar");
       }
 
       const today = getTodayDateISO();
@@ -1108,7 +1204,9 @@
       const sel = document.getElementById("send-dest-person");
       if (!sel) return;
       sel.innerHTML = `<option value="">-- Selecciona personal registrado --</option>` +
-        usersList.map(u => `<option value="${u.username}">${u.name} (${u.adscription})</option>`).join("");
+        usersList
+          .filter(u => u.role !== "ADMIN")
+          .map(u => `<option value="${u.username}">${u.name} (${u.adscription})</option>`).join("");
     }
 
     function listenAllData() {
@@ -1144,8 +1242,68 @@
         (err) => console.warn("Error stream avisos:", err)
       );
 
-      unsubscribers.push(u1, u2, u3);
+      const u4 = onSnapshot(
+        query(collection(db, "macsend_admin_feed"), orderBy("createdAt", "desc")),
+        (snap) => {
+          adminFeedList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAdminFeed();
+        },
+        (err) => console.warn("Error stream feed admin:", err)
+      );
+
+      unsubscribers.push(u1, u2, u3, u4);
     }
+
+    function renderAdminFeed() {
+      if (!sessionUser || sessionUser.role !== "ADMIN") return;
+      const unread = adminFeedList.filter(m => !m.read);
+      document.getElementById("admin-unread-count").textContent = unread.length;
+
+      const box = document.getElementById("admin-feed-list");
+      const items = adminFeedList.slice(0, 8);
+      if (items.length === 0) {
+        box.innerHTML = `<p class="text-xs text-zinc-400">Aún no hay mensajes nuevos de envíos o recepciones.</p>`;
+        return;
+      }
+
+      box.innerHTML = items.map(m => {
+        const isUnread = !m.read;
+        const badgeColor = m.kind === "ENVIO"
+          ? "bg-blue-700 text-white"
+          : m.kind === "RECHAZADO"
+          ? "bg-red-700 text-white"
+          : m.kind === "INCIDENCIA"
+          ? "bg-amber-400 text-zinc-950"
+          : "bg-yellow-300 text-zinc-950";
+
+        return `
+          <div class="p-2 rounded-xl border text-xs flex items-start justify-between gap-2 ${isUnread ? "bg-[#FDF2F8] border-[#D5007F]" : "bg-zinc-50 border-zinc-200 opacity-80"}">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${isUnread ? `<span class="px-1.5 py-0.5 rounded bg-[#D5007F] text-white text-[9px] font-extrabold uppercase">MENSAJE NUEVO</span>` : ""}
+                <span class="px-1.5 py-0.5 rounded ${badgeColor} text-[10px] font-extrabold">${m.kind}</span>
+                <span class="font-mono-code font-bold text-[#2B2D31]">${m.guideCode}</span>
+              </div>
+              <p class="font-semibold text-zinc-800">${m.summary}</p>
+              ${m.detail ? `<p class="text-[11px] text-zinc-600">${m.detail}</p>` : ""}
+            </div>
+            ${isUnread ? `<button onclick="markAdminFeedRead('${m.id}')" class="px-2 py-1 rounded bg-[#2B2D31] text-white text-[10px] font-bold shrink-0">Leído</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.markAdminFeedRead = async function(id) {
+      if (sessionUser && sessionUser.role === "ADMIN") {
+        await updateDoc(doc(db, "macsend_admin_feed", id), { read: true });
+      }
+    };
+
+    window.markAllAdminFeedRead = async function() {
+      if (!sessionUser || sessionUser.role !== "ADMIN") return;
+      const unread = adminFeedList.filter(m => !m.read);
+      await Promise.all(unread.map(m => updateDoc(doc(db, "macsend_admin_feed", m.id), { read: true })));
+    };
 
     function isShipmentForUser(item) {
       if (!sessionUser) return false;
@@ -1158,9 +1316,14 @@
 
     function updateCountersAndNotifications() {
       if (!sessionUser) return;
+      if (sessionUser.role === "ADMIN") {
+        document.getElementById("notifications-container").innerHTML = "";
+        return;
+      }
+
       const pendingForMe = shipmentsList.filter(item => {
         if (item.status !== "ENVIADO") return false;
-        if (sessionUser.role === "ADMIN" || sessionUser.role === "VOCAL") return true;
+        if (sessionUser.role === "VOCAL") return true;
         if (item.targetMode === "PERSONA") return item.destPerson === sessionUser.username;
         return item.destMac === sessionUser.adscription;
       });
@@ -1184,16 +1347,24 @@
         if (item.status === "RECIBIDO" && item.senderUsername === sessionUser.username) {
           return `
             <div class="p-3 rounded-xl bg-yellow-100 border-2 border-yellow-600 text-yellow-950 text-xs">
-              <span class="px-2 py-0.5 rounded bg-yellow-400 text-zinc-950 font-extrabold text-[10px]">RECIBIDO</span>
+              <span class="px-2 py-0.5 rounded bg-yellow-400 text-zinc-950 font-extrabold text-[10px]">RECIBIDO OK</span>
               Tu envío <strong>${item.guideCode}</strong> fue recibido y cerrado por <strong>${item.receivedBy || "destinatario"}</strong> (${fmtDT(item.receiveDateTime)}).
             </div>
           `;
         }
-        if (item.status === "CANCELADO") {
+        if (item.status === "RECIBIDO_INCIDENCIA" && item.senderUsername === sessionUser.username) {
+          return `
+            <div class="p-3 rounded-xl bg-amber-100 border-2 border-amber-600 text-amber-950 text-xs">
+              <span class="px-2 py-0.5 rounded bg-amber-500 text-white font-extrabold text-[10px]">RECIBIDO CON COMENTARIOS</span>
+              <strong>${item.guideCode}</strong> recibido por <strong>${item.receivedBy}</strong> con observaciones: <em>${item.receptionNotes || ""}</em>
+            </div>
+          `;
+        }
+        if ((item.status === "RECHAZADO" || item.status === "CANCELADO") && item.senderUsername === sessionUser.username) {
           return `
             <div class="p-3 rounded-xl bg-red-100 border-2 border-red-600 text-red-950 text-xs">
-              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-extrabold text-[10px]">CANCELADO</span>
-              El envío <strong>${item.guideCode}</strong> (${item.category}) fue marcado como <strong>CANCELADO</strong>.
+              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-extrabold text-[10px]">${item.status}</span>
+              El envío <strong>${item.guideCode}</strong> (${item.category}) fue marcado como <strong>${item.status}</strong>${item.receptionNotes ? `: ${item.receptionNotes}` : ""}.
             </div>
           `;
         }
@@ -1219,6 +1390,9 @@
     };
 
     window.switchTab = function(tab) {
+      if (sessionUser && sessionUser.role === "ADMIN" && (tab === "enviar" || tab === "recibir")) {
+        tab = "bitacora";
+      }
       ["enviar", "recibir", "bitacora", "huellas", "config"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add("hidden");
         document.getElementById(`nav-${t}`).classList.remove("text-[#D5007F]");
@@ -1331,6 +1505,10 @@
 
     document.getElementById("send-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (sessionUser.role === "ADMIN") {
+        alert("El Administrador solo supervisa; no genera envíos operativos.");
+        return;
+      }
       const cat = document.getElementById("send-category").value;
       const targetMode = document.getElementById("send-target-mode").value;
       const originMac = document.getElementById("send-origin").value;
@@ -1361,7 +1539,8 @@
         packages: [],
         qty: 0,
         description: "",
-        containerType: ""
+        containerType: "",
+        receptionNotes: ""
       };
 
       if (cat === "Credenciales") {
@@ -1388,6 +1567,14 @@
       }
 
       const ref = await addDoc(collection(db, "macsend_shipments"), payload);
+      const destLabel = targetMode === "PERSONA" ? getUserDisplayName(destPerson) : `MAC ${destMac}`;
+      await pushAdminMessage(
+        "ENVIO",
+        guideCode,
+        `Nuevo envío de ${cat} (${originMac} → ${destLabel}, cant: ${payload.qty}) por ${payload.senderName}.`,
+        payload.description
+      );
+
       resetSendForm();
       openSingleGuideModal({ id: ref.id, ...payload });
     });
@@ -1396,7 +1583,7 @@
       const box = document.getElementById("pending-receive-list");
       const list = shipmentsList.filter(item => {
         if (item.status !== "ENVIADO") return false;
-        if (sessionUser.role === "ADMIN" || sessionUser.role === "VOCAL") return true;
+        if (sessionUser.role === "VOCAL") return true;
         if (item.targetMode === "PERSONA") return item.destPerson === sessionUser.username;
         return item.destMac === sessionUser.adscription;
       });
@@ -1420,12 +1607,72 @@
               <p class="text-zinc-600">${item.description} ${item.scheduledDeliveryDate ? `· Entrega prog.: <strong>${item.scheduledDeliveryDate}</strong>` : ""}</p>
             </div>
             <button onclick="openCheckin('${item.id}')" class="px-3.5 py-2 rounded-xl bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-extrabold shrink-0">
-              Check-In
+              Revisar / Recibir
             </button>
           </div>
         `;
       }).join("");
     }
+
+    window.selectReceptionDecision = function(decision) {
+      document.getElementById("rec-decision").value = decision;
+      const styles = {
+        ACEPTADO: {
+          active: "p-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold text-left",
+          idle: "p-2.5 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-800 text-xs font-extrabold text-left"
+        },
+        INCIDENCIA: {
+          active: "p-2.5 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-extrabold text-left",
+          idle: "p-2.5 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-800 text-xs font-extrabold text-left"
+        },
+        RECHAZADO: {
+          active: "p-2.5 rounded-xl border-2 border-red-600 bg-red-100 text-red-950 text-xs font-extrabold text-left",
+          idle: "p-2.5 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-800 text-xs font-extrabold text-left"
+        }
+      };
+
+      ["ACEPTADO", "INCIDENCIA", "RECHAZADO"].forEach(k => {
+        const btn = document.getElementById(`dictamen-btn-${k}`);
+        if (btn) btn.className = k === decision ? styles[k].active : styles[k].idle;
+      });
+
+      const okChecksBox = document.getElementById("rec-ok-checks");
+      const notesBox = document.getElementById("rec-notes-box");
+      const notesLabel = document.getElementById("rec-notes-label");
+      const notesInput = document.getElementById("rec-notes");
+      const chk1 = document.getElementById("chk-package-ok");
+      const chk2 = document.getElementById("chk-qty-ok");
+
+      if (decision === "ACEPTADO") {
+        okChecksBox.classList.remove("hidden");
+        notesBox.classList.add("hidden");
+        notesInput.required = false;
+        chk1.required = true;
+        chk2.required = true;
+      } else if (decision === "INCIDENCIA") {
+        okChecksBox.classList.add("hidden");
+        notesBox.classList.remove("hidden");
+        notesLabel.textContent = "Comentarios / Qué no llegó o qué llegó mal (Obligatorio) *";
+        notesInput.placeholder = "Ej. Llegaron 100 de 120 credenciales; faltan 20 del lote...";
+        notesInput.required = true;
+        chk1.required = false;
+        chk2.required = false;
+      } else {
+        okChecksBox.classList.add("hidden");
+        notesBox.classList.remove("hidden");
+        notesLabel.textContent = "Motivo de Rechazo / Negación del Envío (Obligatorio) *";
+        notesInput.placeholder = "Ej. Se niega recepción porque el paquete venía abierto / no corresponde al MAC...";
+        notesInput.required = true;
+        chk1.required = false;
+        chk2.required = false;
+      }
+    };
+
+    window.appendIncidentNote = function(text) {
+      const ta = document.getElementById("rec-notes");
+      if (!ta) return;
+      ta.value = ta.value.trim() ? `${ta.value.trim()}; ${text}` : text;
+    };
 
     window.openCheckin = function(id) {
       const item = shipmentsList.find(s => s.id === id);
@@ -1441,8 +1688,10 @@
       document.getElementById("rec-datetime").value = getNowISO();
       document.getElementById("rec-courier").value = item.senderName || "";
       document.getElementById("rec-receiver-name").value = sessionUser.name || "";
+      document.getElementById("rec-notes").value = "";
       document.getElementById("chk-package-ok").checked = false;
       document.getElementById("chk-qty-ok").checked = false;
+      selectReceptionDecision("ACEPTADO");
       document.getElementById("rec-bio-badge").textContent = "Pendiente";
       document.getElementById("rec-bio-badge").className = "px-2 py-0.5 rounded bg-amber-400 text-[#2B2D31] text-[10px] font-extrabold";
       document.getElementById("btn-close-reception").disabled = true;
@@ -1494,14 +1743,42 @@
         return;
       }
       const id = document.getElementById("rec-doc-id").value;
+      const currentItem = shipmentsList.find(s => s.id === id);
+      const decision = document.getElementById("rec-decision").value;
+      const notes = document.getElementById("rec-notes").value.trim();
+      const receiverName = document.getElementById("rec-receiver-name").value.trim();
+      const receiveDT = document.getElementById("rec-datetime").value;
+
+      if ((decision === "INCIDENCIA" || decision === "RECHAZADO") && !notes) {
+        alert("Escribe el detalle de faltantes/comentarios o el motivo del rechazo.");
+        return;
+      }
+
+      const newStatus = decision === "ACEPTADO"
+        ? "RECIBIDO"
+        : decision === "INCIDENCIA"
+        ? "RECIBIDO_INCIDENCIA"
+        : "RECHAZADO";
+
       await updateDoc(doc(db, "macsend_shipments", id), {
-        status: "RECIBIDO",
-        receiveDateTime: document.getElementById("rec-datetime").value,
+        status: newStatus,
+        receptionDecision: decision,
+        receptionNotes: notes,
+        receiveDateTime: receiveDT,
         courierName: document.getElementById("rec-courier").value.trim(),
-        receivedBy: document.getElementById("rec-receiver-name").value.trim(),
+        receivedBy: receiverName,
         bioSeal: bioVerifiedLabel,
-        checkinVerified: true
+        checkinVerified: decision === "ACEPTADO"
       });
+
+      const feedKind = decision === "RECHAZADO" ? "RECHAZADO" : decision === "INCIDENCIA" ? "INCIDENCIA" : "RECEPCION";
+      const feedSummary = decision === "ACEPTADO"
+        ? `Recepción completa (${currentItem ? currentItem.guideCode : id}) cerrada por ${receiverName}.`
+        : decision === "INCIDENCIA"
+        ? `Recepción CON COMENTARIOS (${currentItem ? currentItem.guideCode : id}) por ${receiverName}.`
+        : `Envío RECHAZADO / NEGADO (${currentItem ? currentItem.guideCode : id}) por ${receiverName}.`;
+
+      await pushAdminMessage(feedKind, currentItem ? currentItem.guideCode : id, feedSummary, notes);
       closeCheckinCard();
     });
 
@@ -1510,7 +1787,13 @@
         return `<span class="px-2.5 py-0.5 rounded-md bg-blue-700 text-white text-[11px] font-extrabold tracking-wide">ENVIADO</span>`;
       }
       if (status === "RECIBIDO") {
-        return `<span class="px-2.5 py-0.5 rounded-md bg-yellow-300 text-zinc-950 border border-yellow-600 text-[11px] font-extrabold tracking-wide">RECIBIDO</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-md bg-yellow-300 text-zinc-950 border border-yellow-600 text-[11px] font-extrabold tracking-wide">RECIBIDO OK</span>`;
+      }
+      if (status === "RECIBIDO_INCIDENCIA") {
+        return `<span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-zinc-950 border border-amber-700 text-[11px] font-extrabold tracking-wide">RECIBIDO CON COMENTARIOS</span>`;
+      }
+      if (status === "RECHAZADO") {
+        return `<span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-[11px] font-extrabold tracking-wide">RECHAZADO</span>`;
       }
       return `<span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-[11px] font-extrabold tracking-wide">CANCELADO</span>`;
     }
@@ -1526,7 +1809,7 @@
         if (fStatus !== "ALL" && item.status !== fStatus) return false;
         if (fCat !== "ALL" && item.category !== fCat) return false;
         if (fSearch) {
-          const hay = `${item.guideCode} ${item.lotName} ${item.description} ${item.senderName} ${item.receivedBy}`.toLowerCase();
+          const hay = `${item.guideCode} ${item.lotName} ${item.description} ${item.senderName} ${item.receivedBy} ${item.receptionNotes || ""}`.toLowerCase();
           if (!hay.includes(fSearch)) return false;
         }
         return true;
@@ -1542,6 +1825,8 @@
           ? "border-blue-600 bg-blue-50/30"
           : item.status === "RECIBIDO"
           ? "border-yellow-500 bg-yellow-50/40"
+          : item.status === "RECIBIDO_INCIDENCIA"
+          ? "border-amber-500 bg-amber-50/50"
           : "border-red-600 bg-red-50/40";
 
         const destText = item.targetMode === "PERSONA" ? getUserDisplayName(item.destPerson) : `MAC ${item.destMac}`;
@@ -1549,7 +1834,7 @@
         return `
           <div class="p-3.5 rounded-xl border-2 ${cardStyle} space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 ${statusBadgeHTML(item.status)}
                 <span class="font-mono-code text-xs font-extrabold text-[#2B2D31]">${item.guideCode}</span>
                 <span class="text-xs font-bold text-zinc-700">· ${item.category}</span>
@@ -1560,7 +1845,8 @@
             <div class="text-xs text-zinc-800 space-y-0.5">
               <p><strong>Detalle:</strong> ${item.description} · <strong>Cantidad:</strong> <span class="font-mono-code font-bold">${item.qty}</span></p>
               <p><strong>Fecha:</strong> ${fmtDT(item.sendDateTime)} ${item.scheduledDeliveryDate ? `· <strong>Entrega Programada:</strong> ${item.scheduledDeliveryDate}` : ""} (Entregó: ${item.senderName})</p>
-              ${item.status === "RECIBIDO" ? `<p><strong>Recepción:</strong> ${fmtDT(item.receiveDateTime)} · Recibió: <strong>${item.receivedBy}</strong> (${item.bioSeal || ""})</p>` : ""}
+              ${item.receivedBy ? `<p><strong>Dictamen / Recepción:</strong> ${fmtDT(item.receiveDateTime)} · Cerró: <strong>${item.receivedBy}</strong> (${item.bioSeal || ""})</p>` : ""}
+              ${item.receptionNotes ? `<p class="text-amber-950 font-semibold"><strong>Comentarios / Motivo:</strong> ${item.receptionNotes}</p>` : ""}
             </div>
 
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
@@ -1635,10 +1921,11 @@
           ${pkgRows}
         </div>
         <div class="text-xs border p-3 rounded-xl bg-zinc-50 space-y-1">
-          <p class="font-extrabold uppercase text-[10px] text-zinc-600">Cierre de Recepción</p>
+          <p class="font-extrabold uppercase text-[10px] text-zinc-600">Dictamen y Cierre de Recepción</p>
           <p><strong>Fecha Recepción:</strong> ${fmtDT(item.receiveDateTime)}</p>
-          <p><strong>Recibido por:</strong> ${item.receivedBy || "Pendiente"}</p>
+          <p><strong>Cerrado por:</strong> ${item.receivedBy || "Pendiente"}</p>
           <p><strong>Sello / Huella:</strong> ${item.bioSeal || "Pendiente"}</p>
+          ${item.receptionNotes ? `<p><strong>Comentarios / Faltantes / Motivo:</strong> ${item.receptionNotes}</p>` : ""}
         </div>
       `;
       document.getElementById("print-modal").classList.remove("hidden");
@@ -1654,7 +1941,7 @@
           <td class="py-1.5">${i.originMac} → ${i.targetMode === "PERSONA" ? getUserDisplayName(i.destPerson) : i.destMac}</td>
           <td class="py-1.5">${i.qty}</td>
           <td class="py-1.5">${i.scheduledDeliveryDate || "---"}</td>
-          <td class="py-1.5">${i.description}</td>
+          <td class="py-1.5">${i.description}${i.receptionNotes ? ` · Nota: ${i.receptionNotes}` : ""}</td>
         </tr>
       `).join("");
 
@@ -1683,6 +1970,7 @@
       document.getElementById("edit-doc-status").value = item.status;
       document.getElementById("edit-doc-lot").value = item.lotName || item.description || "";
       document.getElementById("edit-doc-qty").value = item.qty || 0;
+      document.getElementById("edit-doc-notes").value = item.receptionNotes || "";
       document.getElementById("admin-edit-modal").classList.remove("hidden");
     };
 
@@ -1693,7 +1981,8 @@
       await updateDoc(doc(db, "macsend_shipments", id), {
         status: document.getElementById("edit-doc-status").value,
         lotName: document.getElementById("edit-doc-lot").value.trim(),
-        qty: Number(document.getElementById("edit-doc-qty").value)
+        qty: Number(document.getElementById("edit-doc-qty").value),
+        receptionNotes: document.getElementById("edit-doc-notes").value.trim()
       });
       document.getElementById("admin-edit-modal").classList.add("hidden");
     });
@@ -1852,11 +2141,11 @@
     };
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Fecha", "Fecha_Programada_Entrega", "Entrego", "Fecha_Recepcion", "Recibio"];
+      const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Comentarios_Recepcion", "Fecha", "Fecha_Programada_Entrega", "Entrego", "Fecha_Recepcion", "Recibio"];
       const rows = shipmentsList.filter(isShipmentForUser).map(s => [
         s.guideCode, s.status, s.category, s.originMac,
         s.targetMode === "PERSONA" ? getUserDisplayName(s.destPerson) : s.destMac,
-        s.qty, s.description, s.sendDateTime, s.scheduledDeliveryDate || "", s.senderName, s.receiveDateTime, s.receivedBy
+        s.qty, s.description, s.receptionNotes || "", s.sendDateTime, s.scheduledDeliveryDate || "", s.senderName, s.receiveDateTime, s.receivedBy
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
       const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
