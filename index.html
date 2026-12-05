@@ -3,27 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e293b" />
+  <meta name="theme-color" content="#232428" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>MACSEND · Control Logístico MAC 050351 · 050353 · 050354</title>
+  <title>INEtoGo · Control Logístico MAC 050351 · 050353 · 050354</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ine-magenta: #D5007F;
+      --ine-magenta-dark: #B00068;
+      --ine-magenta-light: #FDF2F8;
+      --ine-charcoal: #2B2D31;
+      --ine-charcoal-dark: #1E1F23;
+      --ine-gray: #4A4D53;
+    }
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
+      background-color: #f4f4f6;
+      color: #2B2D31;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: contain;
     }
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
+    .bg-ine-charcoal { background-color: #2B2D31; }
+    .bg-ine-charcoal-dark { background-color: #1E1F23; }
+    .bg-ine-magenta { background-color: #D5007F; }
+    .hover\:bg-ine-magenta-dark:hover { background-color: #B00068; }
+    .text-ine-magenta { color: #D5007F; }
+    .text-ine-charcoal { color: #2B2D31; }
+    .border-ine-magenta { border-color: #D5007F; }
+    .border-ine-charcoal { border-color: #2B2D31; }
+
     @media print {
       body * {
         visibility: hidden !important;
@@ -46,8 +63,8 @@
       }
     }
     @keyframes pulseBorder {
-      0%, 100% { border-color: #eab308; box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.35); }
-      50% { border-color: #ca8a04; box-shadow: 0 0 0 6px rgba(234, 179, 8, 0); }
+      0%, 100% { border-color: #D5007F; box-shadow: 0 0 0 0 rgba(213, 0, 127, 0.35); }
+      50% { border-color: #2B2D31; box-shadow: 0 0 0 6px rgba(213, 0, 127, 0); }
     }
     .alert-pulse {
       animation: pulseBorder 2s infinite;
@@ -57,74 +74,96 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- PANTALLA DE ACCESO / REGISTRO / RECUPERACIÓN -->
-  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <div class="bg-slate-900 text-white p-5 text-center border-b border-slate-700">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-600/20 border border-sky-500/40 mb-2.5">
-          <!-- Icono de credencial viajando -->
-          <svg class="w-8 h-8 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="2" y="5" width="14" height="10" rx="2" />
-            <circle cx="6.5" cy="9.5" r="1.5" />
-            <path d="M9.5 9h4M5.5 12.5h8" />
-            <path d="M18 10h4M19 8l2 2-2 2" stroke-linecap="round" stroke-linejoin="round" />
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#1E1F23] via-[#2B2D31] to-[#18191C]">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-zinc-200">
+      <!-- Encabezado con el Logo INEtoGo sobre fondo blanco limpio -->
+      <div class="bg-white p-6 pb-5 text-center border-b border-zinc-200">
+        <!-- SVG Vectorial de Alta Definición del Logo INEtoGo -->
+        <div class="flex items-center justify-center mb-2">
+          <svg viewBox="0 0 380 86" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="INEtoGo">
+            <!-- Caja negra/carbón con cinta magenta y estrella blanca -->
+            <g transform="translate(8, 10)">
+              <!-- Cuerpo de caja -->
+              <path d="M12 18 L52 18 L60 28 L60 54 C60 57 57 60 54 60 L10 60 C7 60 4 57 4 54 L4 28 Z" fill="#2B2D31"/>
+              <!-- Solapa superior y cinta magenta -->
+              <path d="M12 18 L52 18 L58 26 L6 26 Z" fill="#D5007F"/>
+              <!-- Estrella / Cinta central blanca -->
+              <polygon points="32,16 36,24 44,24 38,29 40,37 32,32 24,37 26,29 20,24 28,24" fill="#FFFFFF"/>
+              <!-- Etiqueta blanca inferior izquierda -->
+              <rect x="10" y="48" width="12" height="5" rx="1.5" fill="#FFFFFF" opacity="0.9"/>
+              <!-- Líneas de velocidad magenta a la derecha -->
+              <rect x="64" y="20" width="18" height="4" rx="2" fill="#D5007F"/>
+              <rect x="68" y="30" width="22" height="4" rx="2" fill="#D5007F"/>
+              <rect x="64" y="40" width="14" height="4" rx="2" fill="#D5007F"/>
+              <!-- Flecha diagonal ascendente magenta con borde blanco -->
+              <path d="M2 64 L38 43 L32 35 L58 38 L47 61 L41 53 L14 64 Z" fill="#D5007F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <!-- Tipografía INE (Carbón Bold) -->
+            <text x="106" y="59" font-family="Inter, sans-serif" font-weight="900" font-size="45" letter-spacing="-1.5" fill="#2B2D31">INE</text>
+            <!-- Tipografía to (Gris Oscuro Itálica) -->
+            <text x="181" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#4A4D53">to</text>
+            <!-- Tipografía Go (Magenta INE Bold Itálica) -->
+            <text x="226" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">Go</text>
           </svg>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight">MACSEND · 03 DISTRITO</h1>
-        <p class="text-xs text-slate-400 mt-0.5">Envío y Recepción · MAC 050351 · 050353 · 050354</p>
-        <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-medium">
-          <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="fb-status-text" class="text-slate-300">Conectando a Firebase (macsend)...</span>
+
+        <p class="text-xs font-bold text-[#2B2D31] tracking-wide">03 DISTRITO · CONTROL LOGÍSTICO MAC</p>
+        <p class="text-[11px] text-zinc-500 mt-0.5">Envío y Recepción · MAC 050351 · 050353 · 050354</p>
+
+        <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-[11px] font-semibold">
+          <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="fb-status-text" class="text-zinc-700">Conectando a Firebase (macsend)...</span>
         </div>
 
         <!-- Selector de vista Auth -->
-        <div class="grid grid-cols-3 gap-1.5 mt-4 bg-slate-800 p-1 rounded-xl text-xs font-bold">
-          <button type="button" id="auth-tab-login" onclick="switchAuthView('login')" class="py-2 rounded-lg bg-sky-600 text-white">Ingresar</button>
-          <button type="button" id="auth-tab-register" onclick="switchAuthView('register')" class="py-2 rounded-lg text-slate-300 hover:text-white">Registrarse</button>
-          <button type="button" id="auth-tab-forgot" onclick="switchAuthView('forgot')" class="py-2 rounded-lg text-slate-300 hover:text-white">Recuperar</button>
+        <div class="grid grid-cols-3 gap-1.5 mt-4 bg-[#2B2D31] p-1 rounded-xl text-xs font-bold">
+          <button type="button" id="auth-tab-login" onclick="switchAuthView('login')" class="py-2 rounded-lg bg-[#D5007F] text-white shadow">Ingresar</button>
+          <button type="button" id="auth-tab-register" onclick="switchAuthView('register')" class="py-2 rounded-lg text-zinc-300 hover:text-white">Registrarse</button>
+          <button type="button" id="auth-tab-forgot" onclick="switchAuthView('forgot')" class="py-2 rounded-lg text-zinc-300 hover:text-white">Recuperar</button>
         </div>
       </div>
 
       <!-- VISTA 1: INICIAR SESIÓN -->
-      <form id="login-form" class="p-5 space-y-3.5">
+      <form id="login-form" class="p-5 space-y-3.5 bg-white">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Usuario</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#2B2D31] mb-1">Usuario</label>
           <input id="login-username" type="text" required placeholder="Ingresa tu usuario..."
-                 class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none" />
-          <p class="text-[11px] text-slate-500 mt-1">
+                 class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm font-semibold text-[#2B2D31] focus:border-[#D5007F] focus:bg-white focus:outline-none" />
+          <p class="text-[11px] text-zinc-500 mt-1">
             Ingresa con tu usuario registrado o cuenta institucional asignada.
           </p>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Contraseña</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-[#2B2D31] mb-1">Contraseña</label>
           <input id="login-pass" type="password" required placeholder="Ingresa tu contraseña..."
-                 class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-mono-code text-slate-900 focus:border-sky-600 focus:bg-white focus:outline-none" />
+                 class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm font-mono-code text-[#2B2D31] focus:border-[#D5007F] focus:bg-white focus:outline-none" />
         </div>
 
         <div id="login-error" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs font-semibold text-red-700"></div>
 
-        <button type="submit" class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold py-3 text-sm shadow-lg transition">
-          Entrar al Sistema
+        <button type="submit" class="w-full rounded-xl bg-[#D5007F] hover:bg-[#B00068] active:scale-[0.99] text-white font-extrabold py-3 text-sm shadow-lg transition">
+          Entrar a INEtoGo
         </button>
       </form>
 
       <!-- VISTA 2: REGISTRO DE USUARIO CASADO A MÓDULO / JUNTA -->
-      <form id="register-form" class="hidden p-5 space-y-3">
+      <form id="register-form" class="hidden p-5 space-y-3 bg-white">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre Completo *</label>
+          <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre Completo *</label>
           <input id="reg-name" type="text" required placeholder="Ej. Ana María Osorio Soto"
-                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-600 focus:outline-none" />
+                 class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:border-[#D5007F] focus:outline-none" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Usuario de Acceso *</label>
+            <label class="block text-xs font-bold text-[#2B2D31] mb-1">Usuario de Acceso *</label>
             <input id="reg-user" type="text" required placeholder="Ej. am.osorio"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-code focus:border-sky-600 focus:outline-none" />
+                   class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm font-mono-code focus:border-[#D5007F] focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Adscripción / Casar con *</label>
-            <select id="reg-adscription" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 focus:border-sky-600 focus:outline-none">
+            <label class="block text-xs font-bold text-[#2B2D31] mb-1">Adscripción / Casar con *</label>
+            <select id="reg-adscription" required class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-2.5 py-2 text-xs font-bold text-[#2B2D31] focus:border-[#D5007F] focus:outline-none">
               <option value="050351">MAC 050351</option>
               <option value="050353">MAC 050353</option>
               <option value="050354">MAC 050354</option>
@@ -135,46 +174,46 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Contraseña *</label>
+            <label class="block text-xs font-bold text-[#2B2D31] mb-1">Contraseña *</label>
             <input id="reg-pass" type="password" required minlength="4" placeholder="Mín. 4 caracteres"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-code focus:border-sky-600 focus:outline-none" />
+                   class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm font-mono-code focus:border-[#D5007F] focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Palabra / Código Secreto *</label>
+            <label class="block text-xs font-bold text-[#2B2D31] mb-1">Palabra / Código Secreto *</label>
             <input id="reg-secret" type="text" required placeholder="Para recuperar clave"
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-sky-600 focus:outline-none" />
+                   class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm focus:border-[#D5007F] focus:outline-none" />
           </div>
         </div>
 
         <div id="reg-feedback" class="hidden rounded-xl p-2.5 text-xs font-semibold"></div>
 
-        <button type="submit" class="w-full rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold py-3 text-sm shadow">
+        <button type="submit" class="w-full rounded-xl bg-[#2B2D31] hover:bg-[#1E1F23] text-white font-extrabold py-3 text-sm shadow">
           Registrar Cuenta Gratis
         </button>
       </form>
 
       <!-- VISTA 3: OLVIDÉ CONTRASEÑA -->
-      <form id="forgot-form" class="hidden p-5 space-y-3">
-        <p class="text-xs text-slate-600">
-          Recupera tu contraseña al instante con tu <strong>usuario</strong> y tu <strong>palabra/código secreto</strong> registrado (sin correo ni costo).
+      <form id="forgot-form" class="hidden p-5 space-y-3 bg-white">
+        <p class="text-xs text-zinc-600">
+          Recupera tu contraseña al instante con tu <strong>usuario</strong> y tu <strong>palabra/código secreto</strong> registrado.
         </p>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tu Usuario *</label>
+          <label class="block text-xs font-bold text-[#2B2D31] mb-1">Tu Usuario *</label>
           <input id="forgot-user" type="text" required placeholder="Ej. am.osorio"
-                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono-code focus:border-sky-600 focus:outline-none" />
+                 class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-mono-code focus:border-[#D5007F] focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Palabra / Código Secreto *</label>
+          <label class="block text-xs font-bold text-[#2B2D31] mb-1">Palabra / Código Secreto *</label>
           <input id="forgot-secret" type="text" required placeholder="Tu palabra secreta"
-                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-600 focus:outline-none" />
+                 class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:border-[#D5007F] focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nueva Contraseña *</label>
+          <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nueva Contraseña *</label>
           <input id="forgot-new-pass" type="password" required minlength="4" placeholder="Escribe tu nueva clave"
-                 class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono-code focus:border-sky-600 focus:outline-none" />
+                 class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-mono-code focus:border-[#D5007F] focus:outline-none" />
         </div>
         <div id="forgot-feedback" class="hidden rounded-xl p-2.5 text-xs font-semibold"></div>
-        <button type="submit" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 text-sm shadow">
+        <button type="submit" class="w-full rounded-xl bg-[#D5007F] hover:bg-[#B00068] text-white font-extrabold py-3 text-sm shadow">
           Restablecer Contraseña
         </button>
       </form>
@@ -184,38 +223,45 @@
   <!-- APLICACIÓN PRINCIPAL -->
   <div id="app-screen" class="hidden flex-1 flex flex-col max-w-4xl w-full mx-auto pb-24">
 
-    <!-- ENCABEZADO SUPERIOR -->
-    <header class="sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 shadow-md border-b border-slate-800 no-print">
+    <!-- ENCABEZADO SUPERIOR CON LOGO INEtoGo Y PALETA CARBÓN + MAGENTA -->
+    <header class="sticky top-0 z-30 bg-white text-[#2B2D31] px-3 sm:px-4 py-2.5 shadow-md border-b-2 border-[#D5007F] no-print">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Icono de credencial viajando -->
-          <div class="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center shrink-0 shadow">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="2" y="5" width="14" height="10" rx="2" />
-              <circle cx="6.5" cy="9.5" r="1.5" />
-              <path d="M9.5 9h4M5.5 12.5h8" />
-              <path d="M18 10h4M19 8l2 2-2 2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <div class="min-w-0">
+          <!-- Mini Logo INEtoGo -->
+          <svg viewBox="0 0 380 86" class="h-9 sm:h-10 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(8, 10)">
+              <path d="M12 18 L52 18 L60 28 L60 54 C60 57 57 60 54 60 L10 60 C7 60 4 57 4 54 L4 28 Z" fill="#2B2D31"/>
+              <path d="M12 18 L52 18 L58 26 L6 26 Z" fill="#D5007F"/>
+              <polygon points="32,16 36,24 44,24 38,29 40,37 32,32 24,37 26,29 20,24 28,24" fill="#FFFFFF"/>
+              <rect x="10" y="48" width="12" height="5" rx="1.5" fill="#FFFFFF" opacity="0.9"/>
+              <rect x="64" y="20" width="18" height="4" rx="2" fill="#D5007F"/>
+              <rect x="68" y="30" width="22" height="4" rx="2" fill="#D5007F"/>
+              <rect x="64" y="40" width="14" height="4" rx="2" fill="#D5007F"/>
+              <path d="M2 64 L38 43 L32 35 L58 38 L47 61 L41 53 L14 64 Z" fill="#D5007F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+            <text x="106" y="59" font-family="Inter, sans-serif" font-weight="900" font-size="45" letter-spacing="-1.5" fill="#2B2D31">INE</text>
+            <text x="181" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#4A4D53">to</text>
+            <text x="226" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">Go</text>
+          </svg>
+
+          <div class="min-w-0 border-l border-zinc-200 pl-2.5">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <h2 class="text-sm font-extrabold tracking-tight truncate">MACSEND · 03 DISTRITO</h2>
-              <span id="header-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+              <span id="header-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#FDF2F8] text-[#D5007F] border border-[#D5007F]/30">
                 MAC 050351
               </span>
             </div>
-            <p id="header-user-sub" class="text-[11px] text-slate-400 truncate">Usuario activo</p>
+            <p id="header-user-sub" class="text-[11px] font-semibold text-zinc-600 truncate mt-0.5">Usuario activo</p>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
           <!-- Contador de envíos pendientes de recibir -->
           <button onclick="switchTab('recibir')" id="header-pending-counter"
-                  class="px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow hover:bg-amber-300">
+                  class="px-2.5 py-1.5 rounded-xl bg-[#D5007F] text-white text-xs font-extrabold flex items-center gap-1.5 shadow hover:bg-[#B00068]">
             <span>Pendientes:</span>
-            <span id="pending-count-num" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 font-mono-code text-[11px]">0</span>
+            <span id="pending-count-num" class="px-1.5 py-0.5 rounded-full bg-[#2B2D31] text-white font-mono-code text-[11px]">0</span>
           </button>
-          <button id="btn-logout" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700">
+          <button id="btn-logout" class="px-3 py-1.5 rounded-lg bg-[#2B2D31] hover:bg-[#1E1F23] text-xs font-bold text-white">
             Salir
           </button>
         </div>
@@ -230,14 +276,14 @@
 
       <!-- TAB 1: ENVIAR (3 APARTADOS CON ICONOS) -->
       <section id="tab-enviar" class="space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900">Nuevo Envío</h3>
-              <p class="text-xs text-slate-500">Elige el tipo de envío, destinatario (Módulo o Persona) y genera Guía</p>
+              <h3 class="text-base font-extrabold text-[#2B2D31]">Nuevo Envío</h3>
+              <p class="text-xs text-zinc-500">Elige el tipo de envío, destinatario (Módulo o Persona) y genera Guía</p>
             </div>
-            <button type="button" id="btn-toggle-scanner" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shadow hover:bg-slate-800">
-              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="button" id="btn-toggle-scanner" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2B2D31] text-white text-xs font-bold shadow hover:bg-[#1E1F23]">
+              <svg class="w-4 h-4 text-[#D5007F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>
               </svg>
               <span>Escanear</span>
@@ -245,26 +291,26 @@
           </div>
 
           <!-- VISOR CÁMARA -->
-          <div id="scanner-container" class="hidden mb-4 rounded-xl overflow-hidden border-2 border-sky-500 bg-slate-950">
+          <div id="scanner-container" class="hidden mb-4 rounded-xl overflow-hidden border-2 border-[#D5007F] bg-[#1E1F23]">
             <div id="qr-reader" class="w-full"></div>
-            <div class="p-2.5 bg-slate-900 flex items-center justify-between text-xs text-slate-300">
+            <div class="p-2.5 bg-[#2B2D31] flex items-center justify-between text-xs text-zinc-200">
               <span>Escanea el código de barras del lote</span>
-              <button type="button" id="btn-close-scanner" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold">Cerrar</button>
+              <button type="button" id="btn-close-scanner" class="px-2.5 py-1 rounded-lg bg-[#D5007F] text-white font-bold">Cerrar</button>
             </div>
           </div>
 
           <!-- LECTURA RÁPIDA CÓDIGO DE BARRAS -->
-          <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+          <div class="mb-4 p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">
               Código de Barras / Lectura Rápida
             </label>
             <div class="flex gap-2">
               <input id="barcode-raw-input" type="text" placeholder="Ej. LOTE-51A|PROD-8841|03|050351|050353|125"
-                     class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono-code focus:border-sky-600 focus:outline-none" />
-              <button type="button" id="btn-parse-barcode" class="px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
+                     class="flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-mono-code focus:border-[#D5007F] focus:outline-none" />
+              <button type="button" id="btn-parse-barcode" class="px-3 py-2 rounded-lg bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-bold">
                 Leer
               </button>
-              <button type="button" id="btn-simulate-barcode" class="px-2.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
+              <button type="button" id="btn-simulate-barcode" class="px-2.5 py-2 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-[#2B2D31] text-xs font-bold">
                 Demo
               </button>
             </div>
@@ -272,12 +318,12 @@
 
           <!-- 3 OPCIONES CON ICONOS -->
           <div class="mb-4">
-            <label class="block text-xs font-bold text-slate-700 mb-2">1. Selecciona el Apartado de Envío *</label>
+            <label class="block text-xs font-bold text-[#2B2D31] mb-2">1. Selecciona el Apartado de Envío *</label>
             <div class="grid grid-cols-3 gap-2.5">
               <!-- Opción 1: Credenciales -->
               <button type="button" id="cat-btn-credenciales" onclick="selectCategory('Credenciales')"
-                      class="cat-btn p-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-950 flex flex-col items-center text-center gap-1.5 transition">
-                <svg class="w-6 h-6 text-sky-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      class="cat-btn p-3 rounded-xl border-2 border-[#D5007F] bg-[#FDF2F8] text-[#2B2D31] flex flex-col items-center text-center gap-1.5 transition">
+                <svg class="w-6 h-6 text-[#D5007F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <circle cx="8" cy="11" r="2" />
                   <path d="M12 10h6M6 15h12" stroke-linecap="round" />
@@ -287,8 +333,8 @@
 
               <!-- Opción 2: Documentos -->
               <button type="button" id="cat-btn-documentos" onclick="selectCategory('Documentos')"
-                      class="cat-btn p-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 flex flex-col items-center text-center gap-1.5 transition">
-                <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      class="cat-btn p-3 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-700 flex flex-col items-center text-center gap-1.5 transition">
+                <svg class="w-6 h-6 text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <span class="text-xs font-extrabold">2. Documentos</span>
@@ -296,8 +342,8 @@
 
               <!-- Opción 3: Paquetería -->
               <button type="button" id="cat-btn-paqueteria" onclick="selectCategory('Paqueteria')"
-                      class="cat-btn p-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 flex flex-col items-center text-center gap-1.5 transition">
-                <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      class="cat-btn p-3 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-700 flex flex-col items-center text-center gap-1.5 transition">
+                <svg class="w-6 h-6 text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
                 <span class="text-xs font-extrabold">3. Paquetería</span>
@@ -307,16 +353,16 @@
           </div>
 
           <form id="send-form" class="space-y-3.5">
-            <!-- DESTINATARIO: MÓDULO (TODOS LOS CASADOS LO VEN) O PERSONA REGISTRADA (SOLO ELLA LO VE) -->
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <label class="block text-xs font-bold text-slate-800">2. ¿A quién va dirigido el envío? *</label>
+            <!-- DESTINATARIO: MÓDULO O PERSONA REGISTRADA -->
+            <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2.5">
+              <label class="block text-xs font-bold text-[#2B2D31]">2. ¿A quién va dirigido el envío? *</label>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="target-mode-mac" onclick="setTargetMode('MAC')"
-                        class="py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+                        class="py-2 px-3 rounded-xl bg-[#2B2D31] text-white text-xs font-extrabold">
                   A un Módulo (Todos ven)
                 </button>
                 <button type="button" id="target-mode-person" onclick="setTargetMode('PERSONA')"
-                        class="py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-extrabold">
+                        class="py-2 px-3 rounded-xl bg-white border border-zinc-300 text-[#2B2D31] text-xs font-extrabold">
                   A Persona Registrada (Solo ella ve)
                 </button>
               </div>
@@ -324,8 +370,8 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Origen (Quien Envía)</label>
-                  <select id="send-origin" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900">
+                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Origen (Quien Envía)</label>
+                  <select id="send-origin" class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-bold text-[#2B2D31]">
                     <option value="050351">MAC 050351</option>
                     <option value="050353">MAC 050353</option>
                     <option value="050354">MAC 050354</option>
@@ -334,8 +380,8 @@
                 </div>
 
                 <div id="target-mac-box">
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Módulo Destino</label>
-                  <select id="send-dest-mac" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900">
+                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Módulo Destino</label>
+                  <select id="send-dest-mac" class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-bold text-[#2B2D31]">
                     <option value="050353">MAC 050353</option>
                     <option value="050351">MAC 050351</option>
                     <option value="050354">MAC 050354</option>
@@ -344,8 +390,8 @@
                 </div>
 
                 <div id="target-person-box" class="hidden">
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Persona Registrada Destinataria</label>
-                  <select id="send-dest-person" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900">
+                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Persona Registrada Destinataria</label>
+                  <select id="send-dest-person" class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-bold text-[#2B2D31]">
                     <option value="">-- Selecciona persona registrada --</option>
                   </select>
                 </div>
@@ -353,86 +399,86 @@
             </div>
 
             <!-- CAMPOS DINÁMICOS APARTADO 1: CREDENCIALES -->
-            <div id="fields-credenciales" class="space-y-3 p-3.5 rounded-xl border border-sky-200 bg-sky-50/40">
-              <p class="text-xs font-extrabold text-sky-900">Datos del Lote de Credenciales</p>
+            <div id="fields-credenciales" class="space-y-3 p-3.5 rounded-xl border border-[#D5007F]/30 bg-[#FDF2F8]/50">
+              <p class="text-xs font-extrabold text-[#D5007F]">Datos del Lote de Credenciales</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Lote *</label>
+                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Lote *</label>
                   <input id="cred-lot" type="text" required placeholder="Ej. LOTE-51A"
-                         class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-code" />
+                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1"># de Producción *</label>
+                  <label class="block text-xs font-bold text-[#2B2D31] mb-1"># de Producción *</label>
                   <input id="cred-prod" type="text" required placeholder="Ej. PROD-2026-01"
-                         class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-code" />
+                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Cantidad Credenciales *</label>
+                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Cantidad Credenciales *</label>
                   <input id="cred-qty" type="number" min="1" required placeholder="Ej. 120"
-                         class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
+                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
                 </div>
               </div>
             </div>
 
             <!-- CAMPOS DINÁMICOS APARTADO 2: DOCUMENTOS -->
-            <div id="fields-documentos" class="hidden space-y-3 p-3.5 rounded-xl border border-slate-300 bg-slate-50">
-              <p class="text-xs font-extrabold text-slate-900">Datos de Documentos Enviados</p>
+            <div id="fields-documentos" class="hidden space-y-3 p-3.5 rounded-xl border border-zinc-300 bg-zinc-50">
+              <p class="text-xs font-extrabold text-[#2B2D31]">Datos de Documentos Enviados</p>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Descripción de los Documentos Enviados *</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Descripción de los Documentos Enviados *</label>
                 <textarea id="doc-desc" rows="2" placeholder="Ej. Oficios originales, actas de sesión, expedientes firmados..."
-                          class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm"></textarea>
+                          class="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm"></textarea>
               </div>
               <div class="w-40">
-                <label class="block text-xs font-bold text-slate-700 mb-1">Cantidad de Documentos</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Cantidad de Documentos</label>
                 <input id="doc-qty" type="number" min="1" value="1"
-                       class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
+                       class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
               </div>
             </div>
 
             <!-- CAMPOS DINÁMICOS APARTADO 3: PAQUETERÍA (CAJAS O BOLSAS) -->
-            <div id="fields-paqueteria" class="hidden space-y-3 p-3.5 rounded-xl border border-amber-300 bg-amber-50/40">
-              <p class="text-xs font-extrabold text-amber-950">Datos de Paquetería (Cajas o Bolsas)</p>
+            <div id="fields-paqueteria" class="hidden space-y-3 p-3.5 rounded-xl border border-zinc-400 bg-zinc-100/70">
+              <p class="text-xs font-extrabold text-[#2B2D31]">Datos de Paquetería (Cajas o Bolsas)</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Empaque *</label>
-                  <select id="pkg-container-type" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold">
+                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Tipo de Empaque *</label>
+                  <select id="pkg-container-type" class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-bold">
                     <option value="Caja">Caja</option>
                     <option value="Bolsa">Bolsa</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Cantidad de Bienes / Piezas *</label>
+                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Cantidad de Bienes / Piezas *</label>
                   <input id="pkg-qty" type="number" min="1" placeholder="Ej. 15"
-                         class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
+                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Bultos (Cajas/Bolsas)</label>
+                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Bultos (Cajas/Bolsas)</label>
                   <input id="pkg-bundles" type="number" min="1" value="1"
-                         class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
+                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Descripción de los Bienes Enviados *</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Descripción de los Bienes Enviados *</label>
                 <textarea id="pkg-desc" rows="2" placeholder="Ej. Insumos de operación, tóner, etiquetas, sobres..."
-                          class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm"></textarea>
+                          class="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm"></textarea>
               </div>
             </div>
 
             <!-- FECHA/HORA SALIDA Y QUIEN ENTREGA -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Fecha y Hora de Salida *</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Fecha y Hora de Salida *</label>
                 <input id="send-datetime" type="datetime-local" required
-                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-mono-code" />
+                       class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-mono-code" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de Quien Entrega *</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre de Quien Entrega *</label>
                 <input id="send-sender-name" type="text" required placeholder="Nombre completo"
-                       class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+                       class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm" />
               </div>
             </div>
 
-            <button type="submit" class="w-full rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-extrabold py-3.5 text-sm shadow-md transition">
+            <button type="submit" class="w-full rounded-xl bg-[#D5007F] hover:bg-[#B00068] active:scale-[0.99] text-white font-extrabold py-3.5 text-sm shadow-md transition">
               Enviar y Generar Guía Oficial
             </button>
           </form>
@@ -441,79 +487,79 @@
 
       <!-- TAB 2: RECIBIR (CHECK-IN DE LO QUE LLEGÓ Y CERRAR RECEPCIÓN) -->
       <section id="tab-recibir" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-          <h3 class="text-base font-extrabold text-slate-900">Envíos Pendientes de Recibir</h3>
-          <p class="text-xs text-slate-500 mb-3">Haz check-in de lo que llegó y cierra la recepción con tu huella o NIP</p>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200">
+          <h3 class="text-base font-extrabold text-[#2B2D31]">Envíos Pendientes de Recibir</h3>
+          <p class="text-xs text-zinc-500 mb-3">Haz check-in de lo que llegó y cierra la recepción con tu huella o NIP</p>
           <div id="pending-receive-list" class="space-y-2.5"></div>
         </div>
 
         <!-- PANEL DE CHECK-IN Y CIERRE DE RECEPCIÓN -->
-        <div id="receive-checkin-card" class="hidden bg-white rounded-2xl p-4 shadow-md border-2 border-emerald-600 space-y-3.5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div id="receive-checkin-card" class="hidden bg-white rounded-2xl p-4 shadow-md border-2 border-[#D5007F] space-y-3.5">
+          <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
             <div>
-              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold uppercase">Check-In y Cierre de Recepción</span>
-              <h4 id="rec-guide-title" class="text-sm font-extrabold text-slate-900 mt-0.5">GUIA-0000</h4>
+              <span class="px-2 py-0.5 rounded bg-[#FDF2F8] text-[#D5007F] text-[10px] font-extrabold uppercase">Check-In y Cierre de Recepción</span>
+              <h4 id="rec-guide-title" class="text-sm font-extrabold text-[#2B2D31] mt-0.5">GUIA-0000</h4>
             </div>
-            <button type="button" onclick="closeCheckinCard()" class="text-xs font-bold text-slate-500 hover:text-slate-800">Cancelar</button>
+            <button type="button" onclick="closeCheckinCard()" class="text-xs font-bold text-zinc-500 hover:text-[#2B2D31]">Cancelar</button>
           </div>
 
-          <div id="rec-details-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 text-slate-700"></div>
+          <div id="rec-details-box" class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs space-y-1 text-zinc-700"></div>
 
           <form id="receive-checkin-form" class="space-y-3">
             <input type="hidden" id="rec-doc-id" />
 
             <!-- CHECK-IN VERIFICACIÓN FÍSICA -->
-            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-              <p class="text-xs font-extrabold text-emerald-950">Check-In de Verificación Física</p>
-              <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
-                <input id="chk-package-ok" type="checkbox" required class="w-4 h-4 rounded accent-emerald-600" />
+            <div class="p-3 rounded-xl bg-[#FDF2F8]/70 border border-[#D5007F]/30 space-y-2">
+              <p class="text-xs font-extrabold text-[#2B2D31]">Check-In de Verificación Física</p>
+              <label class="flex items-center gap-2 text-xs font-semibold text-zinc-800 cursor-pointer">
+                <input id="chk-package-ok" type="checkbox" required class="w-4 h-4 rounded accent-[#D5007F]" />
                 <span>Confirmo que el paquete/lote/documento llegó físicamente sin violación</span>
               </label>
-              <label class="flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
-                <input id="chk-qty-ok" type="checkbox" required class="w-4 h-4 rounded accent-emerald-600" />
+              <label class="flex items-center gap-2 text-xs font-semibold text-zinc-800 cursor-pointer">
+                <input id="chk-qty-ok" type="checkbox" required class="w-4 h-4 rounded accent-[#D5007F]" />
                 <span>Confirmo que la cantidad / descripción coincide con lo enviado</span>
               </label>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Fecha y Hora de Recepción *</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Fecha y Hora de Recepción *</label>
                 <input id="rec-datetime" type="datetime-local" required
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-code" />
+                       class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm font-mono-code" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de Quien Entrega *</label>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre de Quien Entrega *</label>
                 <input id="rec-courier" type="text" required placeholder="Quien entrega físicamente"
-                       class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                       class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de Quien Recibe y Cierra *</label>
+              <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre de Quien Recibe y Cierra *</label>
               <input id="rec-receiver-name" type="text" required placeholder="Nombre completo de quien recibe"
-                     class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+                     class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm" />
             </div>
 
             <!-- SELLO BIOMÉTRICO / NIP -->
-            <div class="p-3 rounded-xl bg-slate-900 text-white space-y-2">
+            <div class="p-3 rounded-xl bg-[#2B2D31] text-white space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-sky-400">Firma Biométrica / Huella de Cierre</span>
-                <span id="rec-bio-badge" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold">Pendiente</span>
+                <span class="text-xs font-bold text-white">Firma Biométrica / Huella de Cierre</span>
+                <span id="rec-bio-badge" class="px-2 py-0.5 rounded bg-amber-400 text-[#2B2D31] text-[10px] font-extrabold">Pendiente</span>
               </div>
               <div class="flex flex-wrap gap-2">
-                <button type="button" id="btn-rec-fingerprint" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                <button type="button" id="btn-rec-fingerprint" class="flex-1 py-2 px-3 rounded-xl bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-extrabold">
                   Validar Huella Celular
                 </button>
                 <input id="rec-pin" type="password" maxlength="4" placeholder="NIP 4 díg."
-                       class="w-24 rounded-xl bg-slate-800 border border-slate-700 px-2.5 py-2 text-center text-xs font-mono-code text-white" />
-                <button type="button" id="btn-rec-pin" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold">
+                       class="w-24 rounded-xl bg-[#1E1F23] border border-zinc-600 px-2.5 py-2 text-center text-xs font-mono-code text-white" />
+                <button type="button" id="btn-rec-pin" class="px-3 py-2 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-xs font-bold">
                   NIP
                 </button>
               </div>
             </div>
 
             <button type="submit" id="btn-close-reception" disabled
-                    class="w-full rounded-xl bg-emerald-600 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold py-3.5 text-sm shadow">
+                    class="w-full rounded-xl bg-[#D5007F] disabled:bg-zinc-300 disabled:text-zinc-500 text-white font-extrabold py-3.5 text-sm shadow">
               Cerrar Recepción y Notificar Envío
             </button>
           </form>
@@ -522,37 +568,37 @@
 
       <!-- TAB 3: BITÁCORA (3 ESTADOS CON ALTO CONTRASTE: ENVIADO=AZUL, RECIBIDO=AMARILLO, CANCELADO=ROJO) -->
       <section id="tab-bitacora" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-extrabold text-slate-900">Bitácora de Envíos y Recepciones</h3>
-              <p class="text-xs text-slate-500">Estados: <span class="font-bold text-blue-700">Enviado (Azul)</span> · <span class="font-bold text-yellow-700">Recibido (Amarillo)</span> · <span class="font-bold text-red-700">Cancelado (Rojo)</span></p>
+              <h3 class="text-base font-extrabold text-[#2B2D31]">Bitácora de Envíos y Recepciones</h3>
+              <p class="text-xs text-zinc-500">Estados: <span class="font-bold text-blue-700">Enviado (Azul)</span> · <span class="font-bold text-yellow-700">Recibido (Amarillo)</span> · <span class="font-bold text-red-700">Cancelado (Rojo)</span></p>
             </div>
             <div class="flex gap-2">
-              <button type="button" onclick="printBitacoraReport()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              <button type="button" onclick="printBitacoraReport()" class="px-3 py-2 rounded-xl bg-[#2B2D31] hover:bg-[#1E1F23] text-white text-xs font-bold">
                 Imprimir Reporte
               </button>
-              <button type="button" id="btn-export-csv" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+              <button type="button" id="btn-export-csv" class="px-3 py-2 rounded-xl bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-bold">
                 Excel (CSV)
               </button>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <select id="filter-status" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">
+            <select id="filter-status" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
               <option value="ALL">Todos los Estados</option>
               <option value="ENVIADO">Enviado (Azul)</option>
               <option value="RECIBIDO">Recibido (Amarillo)</option>
               <option value="CANCELADO">Cancelado (Rojo)</option>
             </select>
-            <select id="filter-category" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">
+            <select id="filter-category" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
               <option value="ALL">Todos los Apartados</option>
               <option value="Credenciales">1. Credenciales</option>
               <option value="Documentos">2. Documentos</option>
               <option value="Paqueteria">3. Paquetería</option>
             </select>
             <input id="filter-search" type="text" placeholder="Buscar guía, lote, persona..."
-                   class="col-span-2 sm:col-span-1 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                   class="col-span-2 sm:col-span-1 rounded-xl border border-zinc-300 px-3 py-2 text-xs" />
           </div>
 
           <div id="bitacora-list" class="space-y-3"></div>
@@ -562,41 +608,41 @@
       <!-- TAB 4: HUELLAS / USUARIOS / AVISOS A ADMIN -->
       <section id="tab-huellas" class="hidden space-y-4">
         <!-- ALTA DE HUELLA BIOMÉTRICA -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900">Padrón de Huellas del Celular</h3>
-          <p class="text-xs text-slate-500">Registra huella biométrica del dispositivo y NIP de respaldo de 4 dígitos</p>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
+          <h3 class="text-base font-extrabold text-[#2B2D31]">Padrón de Huellas del Celular</h3>
+          <p class="text-xs text-zinc-500">Registra huella biométrica del dispositivo y NIP de respaldo de 4 dígitos</p>
           <form id="fp-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <input id="fp-name" type="text" required placeholder="Nombre completo del funcionario *"
-                   class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                   class="rounded-xl border border-zinc-300 px-3 py-2 text-sm" />
             <input id="fp-pin" type="password" maxlength="4" pattern="[0-9]{4}" required placeholder="NIP 4 dígitos *"
-                   class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-code" />
-            <button type="button" id="btn-capture-fp" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white font-bold">
+                   class="rounded-xl border border-zinc-300 px-3 py-2 text-sm font-mono-code" />
+            <button type="button" id="btn-capture-fp" class="py-2.5 px-3 rounded-xl bg-[#2B2D31] text-white font-bold">
               Capturar Huella Celular
             </button>
-            <button type="submit" class="py-2.5 px-3 rounded-xl bg-sky-600 text-white font-extrabold">
+            <button type="submit" class="py-2.5 px-3 rounded-xl bg-[#D5007F] text-white font-extrabold">
               Guardar Huella
             </button>
           </form>
-          <p id="fp-status-msg" class="text-[11px] text-slate-500">Sin huella capturada aún en este formulario.</p>
+          <p id="fp-status-msg" class="text-[11px] text-zinc-500">Sin huella capturada aún en este formulario.</p>
           <div id="fp-registered-list" class="space-y-1.5 pt-2"></div>
         </div>
 
         <!-- SOLICITUD DE CAMBIO O BORRADO AL ADMIN (PARA VOCAL Y MÓDULOS) -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900">Solicitar Cambio o Borrado al Administrador</h3>
-          <p class="text-xs text-slate-500">Envía un aviso directo al Administrador para que modifique o elimine un registro</p>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
+          <h3 class="text-base font-extrabold text-[#2B2D31]">Solicitar Cambio o Borrado al Administrador</h3>
+          <p class="text-xs text-zinc-500">Envía un aviso directo al Administrador para que modifique o elimine un registro</p>
           <form id="admin-request-form" class="space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="req-guide" type="text" required placeholder="Folio de Guía (Ej. GUIA-5153-12345)"
-                     class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono-code" />
-              <select id="req-action" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">
+              <input id="req-guide" type="text" required placeholder="Folio de Guía (Ej. GUIA-123456)"
+                     class="rounded-xl border border-zinc-300 px-3 py-2 text-xs font-mono-code" />
+              <select id="req-action" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
                 <option value="SOLICITA BORRAR">Solicita Borrar Registro</option>
                 <option value="SOLICITA CAMBIO">Solicita Cambiar / Corregir Datos</option>
               </select>
             </div>
             <input id="req-detail" type="text" required placeholder="Motivo o detalle del cambio solicitado..."
-                   class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold">
+                   class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-xs" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#2B2D31] hover:bg-[#1E1F23] text-white text-xs font-extrabold">
               Enviar Aviso al Administrador
             </button>
           </form>
@@ -606,21 +652,21 @@
 
       <!-- TAB 5: CONFIGURACIÓN Y CONTROL -->
       <section id="tab-config" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900">Cambiar mi Contraseña</h3>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
+          <h3 class="text-base font-extrabold text-[#2B2D31]">Cambiar mi Contraseña</h3>
           <form id="own-pass-form" class="flex gap-2">
             <input id="own-new-pass" type="text" required minlength="4" placeholder="Nueva contraseña..."
-                   class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-code" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                   class="flex-1 rounded-xl border border-zinc-300 px-3 py-2 text-sm font-mono-code" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#D5007F] text-white text-xs font-bold">
               Guardar
             </button>
           </form>
         </div>
 
         <!-- PANEL EXCLUSIVO ADMINISTRADOR -->
-        <div id="admin-users-panel" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-slate-900 space-y-3">
-          <h3 class="text-base font-extrabold text-slate-900">Control Maestro de Usuarios y Módulos (Admin)</h3>
-          <p class="text-xs text-slate-500">Usuarios registrados, su adscripción y gestión de contraseñas.</p>
+        <div id="admin-users-panel" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-[#2B2D31] space-y-3">
+          <h3 class="text-base font-extrabold text-[#2B2D31]">Control Maestro de Usuarios y Módulos (Admin)</h3>
+          <p class="text-xs text-zinc-500">Usuarios registrados, su adscripción y gestión de contraseñas.</p>
           <div id="admin-users-list" class="space-y-2"></div>
         </div>
       </section>
@@ -628,9 +674,9 @@
     </main>
 
     <!-- BARRA INFERIOR MÓVIL -->
-    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 shadow-lg no-print">
-      <div class="max-w-4xl mx-auto grid grid-cols-5 text-[11px] font-bold text-slate-500">
-        <button onclick="switchTab('enviar')" id="nav-enviar" class="py-2.5 flex flex-col items-center gap-1 text-sky-600">
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-zinc-200 shadow-lg no-print">
+      <div class="max-w-4xl mx-auto grid grid-cols-5 text-[11px] font-bold text-zinc-500">
+        <button onclick="switchTab('enviar')" id="nav-enviar" class="py-2.5 flex flex-col items-center gap-1 text-[#D5007F]">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
           <span>Enviar</span>
         </button>
@@ -655,14 +701,14 @@
   </div>
 
   <!-- MODAL DE GUÍA OFICIAL / REPORTE IMPRIMIBLE -->
-  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-300">
-      <div id="print-area" class="p-6 space-y-3 text-slate-900"></div>
-      <div class="bg-slate-100 px-5 py-3 flex items-center justify-end gap-2 border-t border-slate-200 no-print">
-        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+  <div id="print-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-zinc-300">
+      <div id="print-area" class="p-6 space-y-3 text-[#2B2D31]"></div>
+      <div class="bg-zinc-100 px-5 py-3 flex items-center justify-end gap-2 border-t border-zinc-200 no-print">
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#D5007F] text-white text-xs font-bold">
           Imprimir / Guardar PDF
         </button>
-        <button type="button" onclick="document.getElementById('print-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold">
+        <button type="button" onclick="document.getElementById('print-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-white border border-zinc-300 text-xs font-bold">
           Cerrar
         </button>
       </div>
@@ -670,30 +716,30 @@
   </div>
 
   <!-- MODAL EDICIÓN EXCLUSIVA ADMIN -->
-  <div id="admin-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3">
+  <div id="admin-edit-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
-      <h3 class="text-base font-extrabold text-slate-900">Editar Registro (Admin)</h3>
+      <h3 class="text-base font-extrabold text-[#2B2D31]">Editar Registro (Admin)</h3>
       <form id="admin-edit-form" class="space-y-2.5 text-xs">
         <input type="hidden" id="edit-doc-id" />
         <div>
-          <label class="font-bold text-slate-700 block mb-1">Estado</label>
-          <select id="edit-doc-status" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-bold">
+          <label class="font-bold text-[#2B2D31] block mb-1">Estado</label>
+          <select id="edit-doc-status" class="w-full rounded-lg border border-zinc-300 px-3 py-2 font-bold">
             <option value="ENVIADO">ENVIADO (Azul)</option>
             <option value="RECIBIDO">RECIBIDO (Amarillo)</option>
             <option value="CANCELADO">CANCELADO (Rojo)</option>
           </select>
         </div>
         <div>
-          <label class="font-bold text-slate-700 block mb-1">Lote / Referencia</label>
-          <input id="edit-doc-lot" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono-code" />
+          <label class="font-bold text-[#2B2D31] block mb-1">Lote / Referencia</label>
+          <input id="edit-doc-lot" type="text" class="w-full rounded-lg border border-zinc-300 px-3 py-2 font-mono-code" />
         </div>
         <div>
-          <label class="font-bold text-slate-700 block mb-1">Cantidad</label>
-          <input id="edit-doc-qty" type="number" class="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono-code" />
+          <label class="font-bold text-[#2B2D31] block mb-1">Cantidad</label>
+          <input id="edit-doc-qty" type="number" class="w-full rounded-lg border border-zinc-300 px-3 py-2 font-mono-code" />
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="document.getElementById('admin-edit-modal').classList.add('hidden')" class="px-3 py-2 rounded-lg bg-slate-200 font-bold">Cancelar</button>
-          <button type="submit" class="px-4 py-2 rounded-lg bg-sky-600 text-white font-bold">Guardar</button>
+          <button type="button" onclick="document.getElementById('admin-edit-modal').classList.add('hidden')" class="px-3 py-2 rounded-lg bg-zinc-200 font-bold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#D5007F] text-white font-bold">Guardar</button>
         </div>
       </form>
     </div>
@@ -753,8 +799,8 @@
           renderAdminUsersPanel();
         });
 
-        document.getElementById("fb-status-dot").className = "w-2 h-2 rounded-full bg-emerald-400";
-        document.getElementById("fb-status-text").textContent = "Conectado a Firebase (macsend)";
+        document.getElementById("fb-status-dot").className = "w-2 h-2 rounded-full bg-emerald-500";
+        document.getElementById("fb-status-text").textContent = "Conectado a Firebase (INEtoGo)";
       } catch (err) {
         console.error(err);
         document.getElementById("fb-status-dot").className = "w-2 h-2 rounded-full bg-red-500";
@@ -767,10 +813,10 @@
       ["login", "register", "forgot"].forEach(v => {
         document.getElementById(`${v}-form`).classList.add("hidden");
         const tab = document.getElementById(`auth-tab-${v}`);
-        tab.className = "py-2 rounded-lg text-slate-300 hover:text-white";
+        tab.className = "py-2 rounded-lg text-zinc-300 hover:text-white";
       });
       document.getElementById(`${view}-form`).classList.remove("hidden");
-      document.getElementById(`auth-tab-${view}`).className = "py-2 rounded-lg bg-sky-600 text-white";
+      document.getElementById(`auth-tab-${view}`).className = "py-2 rounded-lg bg-[#D5007F] text-white shadow";
     };
 
     document.getElementById("login-form").addEventListener("submit", (e) => {
@@ -952,7 +998,7 @@
         if (item.status === "RECIBIDO" && item.senderUsername === sessionUser.username) {
           return `
             <div class="p-3 rounded-xl bg-yellow-100 border-2 border-yellow-600 text-yellow-950 text-xs">
-              <span class="px-2 py-0.5 rounded bg-yellow-400 text-slate-950 font-extrabold text-[10px]">RECIBIDO</span>
+              <span class="px-2 py-0.5 rounded bg-yellow-400 text-zinc-950 font-extrabold text-[10px]">RECIBIDO</span>
               Tu envío <strong>${item.guideCode}</strong> fue recibido y cerrado por <strong>${item.receivedBy || "destinatario"}</strong> (${fmtDT(item.receiveDateTime)}).
             </div>
           `;
@@ -972,10 +1018,10 @@
     window.switchTab = function(tab) {
       ["enviar", "recibir", "bitacora", "huellas", "config"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add("hidden");
-        document.getElementById(`nav-${t}`).classList.remove("text-sky-600");
+        document.getElementById(`nav-${t}`).classList.remove("text-[#D5007F]");
       });
       document.getElementById(`tab-${tab}`).classList.remove("hidden");
-      document.getElementById(`nav-${tab}`).classList.add("text-sky-600");
+      document.getElementById(`nav-${tab}`).classList.add("text-[#D5007F]");
       if (tab === "enviar") document.getElementById("send-datetime").value = getNowISO();
     };
 
@@ -984,11 +1030,16 @@
       ["Credenciales", "Documentos", "Paqueteria"].forEach(c => {
         const btn = document.getElementById(`cat-btn-${c.toLowerCase()}`);
         const sec = document.getElementById(`fields-${c.toLowerCase()}`);
+        const icon = btn.querySelector("svg");
         if (c === cat) {
-          btn.className = "cat-btn p-3 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-950 flex flex-col items-center text-center gap-1.5 transition";
+          btn.className = "cat-btn p-3 rounded-xl border-2 border-[#D5007F] bg-[#FDF2F8] text-[#2B2D31] flex flex-col items-center text-center gap-1.5 transition";
+          icon.classList.remove("text-zinc-700");
+          icon.classList.add("text-[#D5007F]");
           sec.classList.remove("hidden");
         } else {
-          btn.className = "cat-btn p-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 flex flex-col items-center text-center gap-1.5 transition";
+          btn.className = "cat-btn p-3 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-700 flex flex-col items-center text-center gap-1.5 transition";
+          icon.classList.remove("text-[#D5007F]");
+          icon.classList.add("text-zinc-700");
           sec.classList.add("hidden");
         }
       });
@@ -1006,13 +1057,13 @@
       const btnMac = document.getElementById("target-mode-mac");
       const btnPer = document.getElementById("target-mode-person");
       if (mode === "MAC") {
-        btnMac.className = "py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold";
-        btnPer.className = "py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-extrabold";
+        btnMac.className = "py-2 px-3 rounded-xl bg-[#2B2D31] text-white text-xs font-extrabold";
+        btnPer.className = "py-2 px-3 rounded-xl bg-white border border-zinc-300 text-[#2B2D31] text-xs font-extrabold";
         document.getElementById("target-mac-box").classList.remove("hidden");
         document.getElementById("target-person-box").classList.add("hidden");
       } else {
-        btnPer.className = "py-2 px-3 rounded-xl bg-slate-900 text-white text-xs font-extrabold";
-        btnMac.className = "py-2 px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-extrabold";
+        btnPer.className = "py-2 px-3 rounded-xl bg-[#2B2D31] text-white text-xs font-extrabold";
+        btnMac.className = "py-2 px-3 rounded-xl bg-white border border-zinc-300 text-[#2B2D31] text-xs font-extrabold";
         document.getElementById("target-mac-box").classList.add("hidden");
         document.getElementById("target-person-box").classList.remove("hidden");
       }
@@ -1049,7 +1100,7 @@
     function applyBarcode(raw) {
       if (!raw) return;
       selectCategory("Credenciales");
-      const parts = raw.split(/[|,;/\t]+/).map(s => s.trim()).filter(Boolean);
+      const parts = raw.split(/[|,;/	]+/).map(s => s.trim()).filter(Boolean);
       if (parts[0]) document.getElementById("cred-lot").value = parts[0];
       if (parts[1]) document.getElementById("cred-prod").value = parts[1];
       if (parts[3] && ["050351", "050353", "050354", "JUNTA"].includes(parts[3])) document.getElementById("send-origin").value = parts[3];
@@ -1131,7 +1182,7 @@
       });
 
       if (list.length === 0) {
-        box.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No hay envíos pendientes de recepción.</p>`;
+        box.innerHTML = `<p class="text-xs text-zinc-500 py-4 text-center">No hay envíos pendientes de recepción.</p>`;
         return;
       }
 
@@ -1142,13 +1193,13 @@
             <div class="text-xs space-y-0.5">
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded bg-blue-700 text-white font-extrabold text-[10px]">ENVIADO</span>
-                <span class="font-mono-code font-extrabold text-slate-900">${item.guideCode}</span>
-                <span class="font-bold text-slate-700">· ${item.category}</span>
+                <span class="font-mono-code font-extrabold text-[#2B2D31]">${item.guideCode}</span>
+                <span class="font-bold text-zinc-700">· ${item.category}</span>
               </div>
-              <p class="font-semibold text-slate-800">${item.originMac} → ${destLabel} · Cant: <strong>${item.qty}</strong></p>
-              <p class="text-slate-600">${item.description}</p>
+              <p class="font-semibold text-zinc-800">${item.originMac} → ${destLabel} · Cant: <strong>${item.qty}</strong></p>
+              <p class="text-zinc-600">${item.description}</p>
             </div>
-            <button onclick="openCheckin('${item.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0">
+            <button onclick="openCheckin('${item.id}')" class="px-3.5 py-2 rounded-xl bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-extrabold shrink-0">
               Check-In
             </button>
           </div>
@@ -1172,7 +1223,7 @@
       document.getElementById("chk-package-ok").checked = false;
       document.getElementById("chk-qty-ok").checked = false;
       document.getElementById("rec-bio-badge").textContent = "Pendiente";
-      document.getElementById("rec-bio-badge").className = "px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold";
+      document.getElementById("rec-bio-badge").className = "px-2 py-0.5 rounded bg-amber-400 text-[#2B2D31] text-[10px] font-extrabold";
       document.getElementById("btn-close-reception").disabled = true;
       document.getElementById("receive-checkin-card").classList.remove("hidden");
       document.getElementById("receive-checkin-card").scrollIntoView({ behavior: "smooth" });
@@ -1211,7 +1262,7 @@
       bioVerifiedLabel = label;
       const b = document.getElementById("rec-bio-badge");
       b.textContent = "VERIFICADO ✓";
-      b.className = "px-2 py-0.5 rounded bg-emerald-400 text-slate-950 text-[10px] font-extrabold";
+      b.className = "px-2 py-0.5 rounded bg-emerald-400 text-[#2B2D31] text-[10px] font-extrabold";
       document.getElementById("btn-close-reception").disabled = false;
     }
 
@@ -1238,7 +1289,7 @@
         return `<span class="px-2.5 py-0.5 rounded-md bg-blue-700 text-white text-[11px] font-extrabold tracking-wide">ENVIADO</span>`;
       }
       if (status === "RECIBIDO") {
-        return `<span class="px-2.5 py-0.5 rounded-md bg-yellow-300 text-slate-950 border border-yellow-600 text-[11px] font-extrabold tracking-wide">RECIBIDO</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-md bg-yellow-300 text-zinc-950 border border-yellow-600 text-[11px] font-extrabold tracking-wide">RECIBIDO</span>`;
       }
       return `<span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-[11px] font-extrabold tracking-wide">CANCELADO</span>`;
     }
@@ -1261,7 +1312,7 @@
       });
 
       if (rows.length === 0) {
-        box.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No hay registros en la bitácora.</p>`;
+        box.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No hay registros en la bitácora.</p>`;
         return;
       }
 
@@ -1279,20 +1330,20 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 ${statusBadgeHTML(item.status)}
-                <span class="font-mono-code text-xs font-extrabold text-slate-900">${item.guideCode}</span>
-                <span class="text-xs font-bold text-slate-700">· ${item.category}</span>
+                <span class="font-mono-code text-xs font-extrabold text-[#2B2D31]">${item.guideCode}</span>
+                <span class="text-xs font-bold text-zinc-700">· ${item.category}</span>
               </div>
-              <span class="text-xs font-extrabold text-slate-900">${item.originMac} → ${destText}</span>
+              <span class="text-xs font-extrabold text-[#2B2D31]">${item.originMac} → ${destText}</span>
             </div>
 
-            <div class="text-xs text-slate-800 space-y-0.5">
+            <div class="text-xs text-zinc-800 space-y-0.5">
               <p><strong>Detalle:</strong> ${item.description} · <strong>Cantidad:</strong> <span class="font-mono-code font-bold">${item.qty}</span></p>
               <p><strong>Salida:</strong> ${fmtDT(item.sendDateTime)} (Entregó: ${item.senderName})</p>
               ${item.status === "RECIBIDO" ? `<p><strong>Recepción:</strong> ${fmtDT(item.receiveDateTime)} · Recibió: <strong>${item.receivedBy}</strong> (${item.bioSeal || ""})</p>` : ""}
             </div>
 
             <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-              <button onclick="openSingleGuideById('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-bold">
+              <button onclick="openSingleGuideById('${item.id}')" class="px-3 py-1.5 rounded-lg bg-[#2B2D31] text-white text-[11px] font-bold">
                 Guía / Imprimir
               </button>
               ${(item.status === "ENVIADO" && (sessionUser.role === "ADMIN" || item.senderUsername === sessionUser.username)) ? `
@@ -1301,10 +1352,10 @@
                 </button>
               ` : ""}
               ${sessionUser.role === "ADMIN" ? `
-                <button onclick="openAdminEdit('${item.id}')" class="px-3 py-1.5 rounded-lg bg-sky-700 text-white text-[11px] font-bold">
+                <button onclick="openAdminEdit('${item.id}')" class="px-3 py-1.5 rounded-lg bg-[#D5007F] text-white text-[11px] font-bold">
                   Editar
                 </button>
-                <button onclick="adminDeleteShipment('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-[11px] font-bold">
+                <button onclick="adminDeleteShipment('${item.id}')" class="px-3 py-1.5 rounded-lg bg-zinc-700 text-white text-[11px] font-bold">
                   Borrar
                 </button>
               ` : ""}
@@ -1332,17 +1383,17 @@
     function openSingleGuideModal(item) {
       const destText = item.targetMode === "PERSONA" ? `Persona @${item.destPerson}` : `MAC ${item.destMac}`;
       document.getElementById("print-area").innerHTML = `
-        <div class="border-b-2 border-slate-900 pb-2 flex items-center justify-between">
+        <div class="border-b-2 border-[#2B2D31] pb-2 flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-bold uppercase text-slate-500">03 Junta Distrital Ejecutiva · RFE</p>
-            <h3 class="text-lg font-extrabold">GUÍA DE ENVÍO Y RECEPCIÓN</h3>
+            <p class="text-[11px] font-extrabold uppercase text-[#D5007F]">INEtoGo · 03 Junta Distrital Ejecutiva</p>
+            <h3 class="text-lg font-extrabold text-[#2B2D31]">GUÍA DE ENVÍO Y RECEPCIÓN</h3>
           </div>
           <div class="text-right">
-            <span class="font-mono-code font-extrabold px-2.5 py-1 rounded bg-slate-900 text-white text-xs">${item.guideCode}</span>
+            <span class="font-mono-code font-extrabold px-2.5 py-1 rounded bg-[#2B2D31] text-white text-xs">${item.guideCode}</span>
             <p class="text-xs font-extrabold mt-1">${item.status}</p>
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border">
+        <div class="grid grid-cols-2 gap-2 text-xs bg-zinc-50 p-3 rounded-xl border">
           <div><strong>Apartado:</strong> ${item.category}</div>
           <div><strong>Cantidad:</strong> ${item.qty}</div>
           <div><strong>Origen:</strong> ${item.originMac}</div>
@@ -1353,8 +1404,8 @@
         <div class="text-xs border p-3 rounded-xl">
           <strong>Descripción / Lote / Producción:</strong> ${item.description}
         </div>
-        <div class="text-xs border p-3 rounded-xl bg-slate-50 space-y-1">
-          <p class="font-extrabold uppercase text-[10px] text-slate-600">Cierre de Recepción</p>
+        <div class="text-xs border p-3 rounded-xl bg-zinc-50 space-y-1">
+          <p class="font-extrabold uppercase text-[10px] text-zinc-600">Cierre de Recepción</p>
           <p><strong>Fecha Recepción:</strong> ${fmtDT(item.receiveDateTime)}</p>
           <p><strong>Recibido por:</strong> ${item.receivedBy || "Pendiente"}</p>
           <p><strong>Sello / Huella:</strong> ${item.bioSeal || "Pendiente"}</p>
@@ -1377,13 +1428,13 @@
       `).join("");
 
       document.getElementById("print-area").innerHTML = `
-        <div class="border-b-2 border-slate-900 pb-2 mb-3">
-          <h3 class="text-lg font-extrabold">REPORTE GENERAL DE BITÁCORA · DISTRITO 03</h3>
-          <p class="text-xs text-slate-600">Generado por: ${sessionUser.name} (@${sessionUser.username})</p>
+        <div class="border-b-2 border-[#2B2D31] pb-2 mb-3">
+          <h3 class="text-lg font-extrabold text-[#2B2D31]">INEtoGo · REPORTE GENERAL DE BITÁCORA · DISTRITO 03</h3>
+          <p class="text-xs text-zinc-600">Generado por: ${sessionUser.name} (@${sessionUser.username})</p>
         </div>
         <table class="w-full text-left text-[11px]">
           <thead>
-            <tr class="border-b-2 border-slate-800">
+            <tr class="border-b-2 border-[#2B2D31]">
               <th>Guía</th><th>Estado</th><th>Apartado</th><th>Ruta</th><th>Cant.</th><th>Detalle</th>
             </tr>
           </thead>
@@ -1435,7 +1486,7 @@
           const cred = await navigator.credentials.create({
             publicKey: {
               challenge: ch,
-              rp: { name: "MACSEND Distrito 03" },
+              rp: { name: "INEtoGo Distrito 03" },
               user: { id: uid, name, displayName: name },
               pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
               authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
@@ -1467,9 +1518,9 @@
     function renderFingerprints() {
       const box = document.getElementById("fp-registered-list");
       box.innerHTML = fingerprintsList.map(fp => `
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+        <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between text-xs">
           <span><strong>${fp.name}</strong> · NIP: <span class="font-mono-code">${fp.pin}</span></span>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">Activo</span>
+          <span class="px-2 py-0.5 rounded bg-[#FDF2F8] text-[#D5007F] font-bold text-[10px]">Activo</span>
         </div>
       `).join("");
     }
@@ -1490,17 +1541,17 @@
     function renderAdminRequests() {
       const box = document.getElementById("admin-requests-box");
       if (adminRequestsList.length === 0) {
-        box.innerHTML = `<p class="text-xs text-slate-400">Sin avisos pendientes.</p>`;
+        box.innerHTML = `<p class="text-xs text-zinc-400">Sin avisos pendientes.</p>`;
         return;
       }
       box.innerHTML = adminRequestsList.map(r => `
-        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs flex items-center justify-between gap-2">
+        <div class="p-2.5 rounded-xl bg-[#FDF2F8] border border-[#D5007F]/30 text-xs flex items-center justify-between gap-2">
           <div>
-            <p class="font-extrabold text-amber-950">${r.action} · ${r.guideCode}</p>
-            <p class="text-slate-700">${r.detail} <span class="text-slate-500">(${r.fromUser})</span></p>
+            <p class="font-extrabold text-[#2B2D31]">${r.action} · ${r.guideCode}</p>
+            <p class="text-zinc-700">${r.detail} <span class="text-zinc-500">(${r.fromUser})</span></p>
           </div>
           ${sessionUser && sessionUser.role === "ADMIN" ? `
-            <button onclick="resolveAdminReq('${r.id}')" class="px-2.5 py-1 rounded bg-slate-900 text-white font-bold text-[10px]">Atendido</button>
+            <button onclick="resolveAdminReq('${r.id}')" class="px-2.5 py-1 rounded bg-[#2B2D31] text-white font-bold text-[10px]">Atendido</button>
           ` : ""}
         </div>
       `).join("");
@@ -1524,12 +1575,12 @@
       if (!sessionUser || sessionUser.role !== "ADMIN") return;
       const box = document.getElementById("admin-users-list");
       box.innerHTML = usersList.map(u => `
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-2 text-xs">
           <div>
-            <p class="font-extrabold text-slate-900">${u.name} <span class="font-mono-code text-sky-700">(@${u.username})</span></p>
-            <p class="text-slate-600">Casado con: <strong>${u.adscription}</strong> · Rol: <strong>${u.role}</strong> · Clave: <span class="font-mono-code">${u.passwordHash}</span></p>
+            <p class="font-extrabold text-[#2B2D31]">${u.name} <span class="font-mono-code text-[#D5007F]">(@${u.username})</span></p>
+            <p class="text-zinc-600">Casado con: <strong>${u.adscription}</strong> · Rol: <strong>${u.role}</strong> · Clave: <span class="font-mono-code">${u.passwordHash}</span></p>
           </div>
-          <button onclick="adminChangeUserPass('${u.id}', '${u.username}')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold">
+          <button onclick="adminChangeUserPass('${u.id}', '${u.username}')" class="px-3 py-1.5 rounded-lg bg-[#2B2D31] text-white font-bold">
             Clave
           </button>
         </div>
@@ -1557,7 +1608,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MACSEND_Bitacora_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `INEtoGo_Bitacora_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
