@@ -7,12 +7,12 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>INEtoGo · Control Logístico MAC 050351 · 050353 · 050354</title>
+  <title>INEXpress · Control Logístico MAC 050351 · 050353 · 050354</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --ine-magenta: #D5007F;
@@ -70,7 +70,8 @@
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-zinc-200">
       <div class="bg-white p-6 pb-5 text-center border-b border-zinc-200">
         <div class="flex items-center justify-center mb-2">
-          <svg viewBox="0 0 380 86" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="INEtoGo">
+          <!-- LOGOTIPO INEXpress -->
+          <svg viewBox="0 0 430 86" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="INEXpress">
             <g transform="translate(8, 10)">
               <path d="M12 18 L52 18 L60 28 L60 54 C60 57 57 60 54 60 L10 60 C7 60 4 57 4 54 L4 28 Z" fill="#2B2D31"/>
               <path d="M12 18 L52 18 L58 26 L6 26 Z" fill="#D5007F"/>
@@ -82,8 +83,8 @@
               <path d="M2 64 L38 43 L32 35 L58 38 L47 61 L41 53 L14 64 Z" fill="#D5007F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
             </g>
             <text x="106" y="59" font-family="Inter, sans-serif" font-weight="900" font-size="45" letter-spacing="-1.5" fill="#2B2D31">INE</text>
-            <text x="181" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#4A4D53">to</text>
-            <text x="226" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">Go</text>
+            <text x="180" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">X</text>
+            <text x="214" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#D5007F">press</text>
           </svg>
         </div>
 
@@ -92,7 +93,7 @@
 
         <div class="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-[11px] font-semibold">
           <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          <span id="fb-status-text" class="text-zinc-700">Conectando a Firebase (macsend)...</span>
+          <span id="fb-status-text" class="text-zinc-700">Conectando a Firebase (INEXpress)...</span>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 mt-4 bg-[#2B2D31] p-1 rounded-xl text-xs font-bold">
@@ -122,7 +123,7 @@
         <div id="login-error" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs font-semibold text-red-700"></div>
 
         <button type="submit" class="w-full rounded-xl bg-[#D5007F] hover:bg-[#B00068] active:scale-[0.99] text-white font-extrabold py-3 text-sm shadow-lg transition">
-          Entrar a INEtoGo
+          Entrar a INEXpress
         </button>
       </form>
 
@@ -206,7 +207,8 @@
     <header class="sticky top-0 z-30 bg-white text-[#2B2D31] px-3 sm:px-4 py-2.5 shadow-md border-b-2 border-[#D5007F] no-print">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <svg viewBox="0 0 380 86" class="h-9 sm:h-10 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg">
+          <!-- LOGOTIPO HEADER INEXpress -->
+          <svg viewBox="0 0 430 86" class="h-9 sm:h-10 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg" aria-label="INEXpress">
             <g transform="translate(8, 10)">
               <path d="M12 18 L52 18 L60 28 L60 54 C60 57 57 60 54 60 L10 60 C7 60 4 57 4 54 L4 28 Z" fill="#2B2D31"/>
               <path d="M12 18 L52 18 L58 26 L6 26 Z" fill="#D5007F"/>
@@ -218,8 +220,8 @@
               <path d="M2 64 L38 43 L32 35 L58 38 L47 61 L41 53 L14 64 Z" fill="#D5007F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
             </g>
             <text x="106" y="59" font-family="Inter, sans-serif" font-weight="900" font-size="45" letter-spacing="-1.5" fill="#2B2D31">INE</text>
-            <text x="181" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#4A4D53">to</text>
-            <text x="226" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">Go</text>
+            <text x="180" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">X</text>
+            <text x="214" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#D5007F">press</text>
           </svg>
 
           <div class="min-w-0 border-l border-zinc-200 pl-2.5">
@@ -820,7 +822,7 @@
           usersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           populateRegisteredPeopleSelect();
           renderAdminUsersPanel();
-          setFbStatus("ok", "Conectado a Firebase (INEtoGo)");
+          setFbStatus("ok", "Conectado a Firebase (INEXpress)");
         },
         (err) => {
           console.warn("Stream usuarios reintentando:", err);
@@ -830,7 +832,7 @@
     }
 
     async function initFirebase() {
-      setFbStatus("warn", "Conectando a Firebase (macsend)...");
+      setFbStatus("warn", "Conectando a Firebase (INEXpress)...");
       try {
         await signInAnonymously(auth);
         if (!usersUnsub) {
@@ -845,7 +847,7 @@
             }
           })
         );
-        setFbStatus("ok", "Conectado a Firebase (INEtoGo)");
+        setFbStatus("ok", "Conectado a Firebase (INEXpress)");
       } catch (err) {
         console.error(err);
         setFbStatus("warn", "Cambio de red detectado · Reconectando...");
@@ -854,7 +856,7 @@
           try {
             await signInAnonymously(auth);
             if (!usersUnsub) usersUnsub = subscribeUsers();
-            setFbStatus("ok", "Conectado a Firebase (INEtoGo)");
+            setFbStatus("ok", "Conectado a Firebase (INEXpress)");
             return;
           } catch (_) {}
         }
@@ -872,7 +874,7 @@
       }
     });
 
-    // Inicializar al menos un paquete de credenciales al cargar
+    // Inicializar paquetes de credenciales
     window.addCredentialPackageRow = function(lot = "", prod = "", qty = "") {
       const container = document.getElementById("cred-packages-container");
       const index = container.children.length + 1;
@@ -1611,7 +1613,7 @@
       document.getElementById("print-area").innerHTML = `
         <div class="border-b-2 border-[#2B2D31] pb-2 flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-extrabold uppercase text-[#D5007F]">INEtoGo · 03 Junta Distrital Ejecutiva</p>
+            <p class="text-[11px] font-extrabold uppercase text-[#D5007F]">INEXpress · 03 Junta Distrital Ejecutiva</p>
             <h3 class="text-lg font-extrabold text-[#2B2D31]">GUÍA DE ENVÍO Y RECEPCIÓN</h3>
           </div>
           <div class="text-right">
@@ -1658,7 +1660,7 @@
 
       document.getElementById("print-area").innerHTML = `
         <div class="border-b-2 border-[#2B2D31] pb-2 mb-3">
-          <h3 class="text-lg font-extrabold text-[#2B2D31]">INEtoGo · REPORTE GENERAL DE BITÁCORA · DISTRITO 03</h3>
+          <h3 class="text-lg font-extrabold text-[#2B2D31]">INEXpress · REPORTE GENERAL DE BITÁCORA · DISTRITO 03</h3>
           <p class="text-xs text-zinc-600">Generado por: ${sessionUser.name}</p>
         </div>
         <table class="w-full text-left text-[11px]">
@@ -1715,7 +1717,7 @@
           const cred = await navigator.credentials.create({
             publicKey: {
               challenge: ch,
-              rp: { name: "INEtoGo Distrito 03" },
+              rp: { name: "INEXpress Distrito 03" },
               user: { id: uid, name, displayName: name },
               pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
               authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
@@ -1861,7 +1863,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `INEtoGo_Bitacora_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `INEXpress_Bitacora_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
