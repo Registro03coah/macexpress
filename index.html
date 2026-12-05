@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>INEtoGo · Control Logístico MAC 050351 · 050353 · 050354</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700;1,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -32,14 +32,6 @@
     .font-mono-code {
       font-family: 'JetBrains Mono', monospace;
     }
-    .bg-ine-charcoal { background-color: #2B2D31; }
-    .bg-ine-charcoal-dark { background-color: #1E1F23; }
-    .bg-ine-magenta { background-color: #D5007F; }
-    .hover\:bg-ine-magenta-dark:hover { background-color: #B00068; }
-    .text-ine-magenta { color: #D5007F; }
-    .text-ine-charcoal { color: #2B2D31; }
-    .border-ine-magenta { border-color: #D5007F; }
-    .border-ine-charcoal { border-color: #2B2D31; }
 
     @media print {
       body * {
@@ -76,9 +68,7 @@
   <!-- PANTALLA DE ACCESO / REGISTRO / RECUPERACIÓN -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#1E1F23] via-[#2B2D31] to-[#18191C]">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-zinc-200">
-      <!-- Encabezado con el Logo INEtoGo sobre fondo blanco limpio -->
       <div class="bg-white p-6 pb-5 text-center border-b border-zinc-200">
-        <!-- SVG Vectorial de Alta Definición del Logo INEtoGo -->
         <div class="flex items-center justify-center mb-2">
           <svg viewBox="0 0 380 86" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="INEtoGo">
             <g transform="translate(8, 10)">
@@ -105,7 +95,6 @@
           <span id="fb-status-text" class="text-zinc-700">Conectando a Firebase (macsend)...</span>
         </div>
 
-        <!-- Selector de vista Auth -->
         <div class="grid grid-cols-3 gap-1.5 mt-4 bg-[#2B2D31] p-1 rounded-xl text-xs font-bold">
           <button type="button" id="auth-tab-login" onclick="switchAuthView('login')" class="py-2 rounded-lg bg-[#D5007F] text-white shadow">Ingresar</button>
           <button type="button" id="auth-tab-register" onclick="switchAuthView('register')" class="py-2 rounded-lg text-zinc-300 hover:text-white">Registrarse</button>
@@ -137,7 +126,7 @@
         </button>
       </form>
 
-      <!-- VISTA 2: REGISTRO DE USUARIO PERTENECIENTE A MÓDULO / JUNTA -->
+      <!-- VISTA 2: REGISTRO -->
       <form id="register-form" class="hidden p-5 space-y-3 bg-white">
         <div>
           <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre Completo *</label>
@@ -213,11 +202,10 @@
   <!-- APLICACIÓN PRINCIPAL -->
   <div id="app-screen" class="hidden flex-1 flex flex-col max-w-4xl w-full mx-auto pb-24">
 
-    <!-- ENCABEZADO SUPERIOR CON LOGO INEtoGo Y PALETA CARBÓN + MAGENTA -->
+    <!-- ENCABEZADO SUPERIOR -->
     <header class="sticky top-0 z-30 bg-white text-[#2B2D31] px-3 sm:px-4 py-2.5 shadow-md border-b-2 border-[#D5007F] no-print">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Mini Logo INEtoGo -->
           <svg viewBox="0 0 380 86" class="h-9 sm:h-10 w-auto shrink-0" xmlns="http://www.w3.org/2000/svg">
             <g transform="translate(8, 10)">
               <path d="M12 18 L52 18 L60 28 L60 54 C60 57 57 60 54 60 L10 60 C7 60 4 57 4 54 L4 28 Z" fill="#2B2D31"/>
@@ -244,8 +232,11 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Contador de envíos pendientes de recibir -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" onclick="openAdminRequestModal()"
+                  class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#2B2D31] border border-amber-400 text-[11px] font-extrabold shadow-sm">
+            Solicitar Cambio / Borrado
+          </button>
           <button onclick="switchTab('recibir')" id="header-pending-counter"
                   class="px-2.5 py-1.5 rounded-xl bg-[#D5007F] text-white text-xs font-extrabold flex items-center gap-1.5 shadow hover:bg-[#B00068]">
             <span>Pendientes:</span>
@@ -258,29 +249,31 @@
       </div>
     </header>
 
-    <!-- NOTIFICACIONES DE ENVÍOS / RECEPCIONES / CANCELACIONES -->
     <div id="notifications-container" class="mx-3 mt-3 space-y-2 no-print"></div>
 
-    <!-- CONTENIDO DE PESTAÑAS -->
     <main class="flex-1 p-3 sm:p-4 space-y-4">
-
-      <!-- TAB 1: ENVIAR (3 APARTADOS CON ICONOS) -->
+      <!-- TAB 1: ENVIAR -->
       <section id="tab-enviar" class="space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h3 class="text-base font-extrabold text-[#2B2D31]">Nuevo Envío</h3>
               <p class="text-xs text-zinc-500">Elige el tipo de envío, destinatario (Grupos o Personal Registrado) y genera Guía</p>
             </div>
-            <button type="button" id="btn-toggle-scanner" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2B2D31] text-white text-xs font-bold shadow hover:bg-[#1E1F23]">
-              <svg class="w-4 h-4 text-[#D5007F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>
-              </svg>
-              <span>Escanear</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-new-shipment" onclick="resetSendForm()"
+                      class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 text-[#2B2D31] text-xs font-extrabold">
+                <span>+ Nuevo</span>
+              </button>
+              <button type="button" id="btn-toggle-scanner" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2B2D31] text-white text-xs font-bold shadow hover:bg-[#1E1F23]">
+                <svg class="w-4 h-4 text-[#D5007F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>
+                </svg>
+                <span>Escanear</span>
+              </button>
+            </div>
           </div>
 
-          <!-- VISOR CÁMARA -->
           <div id="scanner-container" class="hidden mb-4 rounded-xl overflow-hidden border-2 border-[#D5007F] bg-[#1E1F23]">
             <div id="qr-reader" class="w-full"></div>
             <div class="p-2.5 bg-[#2B2D31] flex items-center justify-between text-xs text-zinc-200">
@@ -289,7 +282,6 @@
             </div>
           </div>
 
-          <!-- LECTURA RÁPIDA CÓDIGO DE BARRAS -->
           <div class="mb-4 p-3 rounded-xl bg-zinc-50 border border-zinc-200">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">
               Código de Barras / Lectura Rápida
@@ -306,11 +298,9 @@
             </div>
           </div>
 
-          <!-- 3 OPCIONES CON ICONOS -->
           <div class="mb-4">
             <label class="block text-xs font-bold text-[#2B2D31] mb-2">1. Selecciona el Apartado de Envío *</label>
             <div class="grid grid-cols-3 gap-2.5">
-              <!-- Opción 1: Credenciales -->
               <button type="button" id="cat-btn-credenciales" onclick="selectCategory('Credenciales')"
                       class="cat-btn p-3 rounded-xl border-2 border-[#D5007F] bg-[#FDF2F8] text-[#2B2D31] flex flex-col items-center text-center gap-1.5 transition">
                 <svg class="w-6 h-6 text-[#D5007F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -321,7 +311,6 @@
                 <span class="text-xs font-extrabold">1. Credenciales</span>
               </button>
 
-              <!-- Opción 2: Documentos -->
               <button type="button" id="cat-btn-documentos" onclick="selectCategory('Documentos')"
                       class="cat-btn p-3 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-700 flex flex-col items-center text-center gap-1.5 transition">
                 <svg class="w-6 h-6 text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -330,7 +319,6 @@
                 <span class="text-xs font-extrabold">2. Documentos</span>
               </button>
 
-              <!-- Opción 3: Paquetería -->
               <button type="button" id="cat-btn-paqueteria" onclick="selectCategory('Paqueteria')"
                       class="cat-btn p-3 rounded-xl border-2 border-zinc-200 bg-zinc-50 text-zinc-700 flex flex-col items-center text-center gap-1.5 transition">
                 <svg class="w-6 h-6 text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -343,7 +331,6 @@
           </div>
 
           <form id="send-form" class="space-y-3.5">
-            <!-- DESTINATARIO: GRUPOS O PERSONAL REGISTRADO -->
             <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2.5">
               <label class="block text-xs font-bold text-[#2B2D31]">2. ¿A quién va dirigido el envío? *</label>
               <div class="grid grid-cols-2 gap-2">
@@ -388,29 +375,24 @@
               </div>
             </div>
 
-            <!-- CAMPOS DINÁMICOS APARTADO 1: CREDENCIALES -->
+            <!-- CAMPOS DINÁMICOS APARTADO 1: MÚLTIPLES PAQUETES DE CREDENCIALES -->
             <div id="fields-credenciales" class="space-y-3 p-3.5 rounded-xl border border-[#D5007F]/30 bg-[#FDF2F8]/50">
-              <p class="text-xs font-extrabold text-[#D5007F]">Datos del Lote de Credenciales</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div>
-                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Lote *</label>
-                  <input id="cred-lot" type="text" required placeholder="Ej. LOTE-51A"
-                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-[#2B2D31] mb-1"># de Producción *</label>
-                  <input id="cred-prod" type="text" required placeholder="Ej. PROD-2026-01"
-                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-[#2B2D31] mb-1">Cantidad Credenciales *</label>
-                  <input id="cred-qty" type="number" min="1" required placeholder="Ej. 120"
-                         class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-mono-code font-bold" />
-                </div>
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-extrabold text-[#D5007F]">Paquetes / Lotes de Credenciales</p>
+                <button type="button" onclick="addCredentialPackageRow()"
+                        class="px-3 py-1.5 rounded-lg bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-extrabold">
+                  + Agregar Paquete
+                </button>
+              </div>
+
+              <div id="cred-packages-container" class="space-y-2.5"></div>
+
+              <div class="pt-1 flex items-center justify-between text-xs font-extrabold text-[#2B2D31] border-t border-[#D5007F]/20">
+                <span>Total de Credenciales en el Envío:</span>
+                <span id="cred-total-qty" class="font-mono-code text-sm text-[#D5007F]">0</span>
               </div>
             </div>
 
-            <!-- CAMPOS DINÁMICOS APARTADO 2: DOCUMENTOS -->
             <div id="fields-documentos" class="hidden space-y-3 p-3.5 rounded-xl border border-zinc-300 bg-zinc-50">
               <p class="text-xs font-extrabold text-[#2B2D31]">Datos de Documentos Enviados</p>
               <div>
@@ -425,7 +407,6 @@
               </div>
             </div>
 
-            <!-- CAMPOS DINÁMICOS APARTADO 3: PAQUETERÍA (CAJAS O BOLSAS) -->
             <div id="fields-paqueteria" class="hidden space-y-3 p-3.5 rounded-xl border border-zinc-400 bg-zinc-100/70">
               <p class="text-xs font-extrabold text-[#2B2D31]">Datos de Paquetería (Cajas o Bolsas)</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -454,7 +435,6 @@
               </div>
             </div>
 
-            <!-- FECHA, FECHA PROGRAMADA DE LA ENTREGA Y QUIEN ENTREGA -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-xs font-bold text-[#2B2D31] mb-1">Fecha *</label>
@@ -480,7 +460,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: RECIBIR (CHECK-IN DE LO QUE LLEGÓ Y CERRAR RECEPCIÓN) -->
+      <!-- TAB 2: RECIBIR -->
       <section id="tab-recibir" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200">
           <h3 class="text-base font-extrabold text-[#2B2D31]">Envíos Pendientes de Recibir</h3>
@@ -488,7 +468,6 @@
           <div id="pending-receive-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- PANEL DE CHECK-IN Y CIERRE DE RECEPCIÓN -->
         <div id="receive-checkin-card" class="hidden bg-white rounded-2xl p-4 shadow-md border-2 border-[#D5007F] space-y-3.5">
           <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
             <div>
@@ -503,7 +482,6 @@
           <form id="receive-checkin-form" class="space-y-3">
             <input type="hidden" id="rec-doc-id" />
 
-            <!-- CHECK-IN VERIFICACIÓN FÍSICA -->
             <div class="p-3 rounded-xl bg-[#FDF2F8]/70 border border-[#D5007F]/30 space-y-2">
               <p class="text-xs font-extrabold text-[#2B2D31]">Check-In de Verificación Física</p>
               <label class="flex items-center gap-2 text-xs font-semibold text-zinc-800 cursor-pointer">
@@ -535,7 +513,6 @@
                      class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm" />
             </div>
 
-            <!-- SELLO BIOMÉTRICO / NIP -->
             <div class="p-3 rounded-xl bg-[#2B2D31] text-white space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-white">Firma Biométrica / Huella de Cierre</span>
@@ -561,7 +538,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: BITÁCORA (3 ESTADOS CON ALTO CONTRASTE: ENVIADO=AZUL, RECIBIDO=AMARILLO, CANCELADO=ROJO) -->
+      <!-- TAB 3: BITÁCORA -->
       <section id="tab-bitacora" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -600,12 +577,19 @@
         </div>
       </section>
 
-      <!-- TAB 4: HUELLAS / USUARIOS / AVISOS A ADMIN -->
+      <!-- TAB 4: HUELLAS (PRIVADO POR USUARIO; PADRÓN COMPLETO SOLO PARA ADMIN) -->
       <section id="tab-huellas" class="hidden space-y-4">
-        <!-- ALTA DE HUELLA BIOMÉTRICA -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
-          <h3 class="text-base font-extrabold text-[#2B2D31]">Padrón de Huellas del Celular</h3>
-          <p class="text-xs text-zinc-500">Registra huella biométrica del dispositivo y NIP de respaldo de 4 dígitos</p>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-[#2B2D31]">Mi Huella y NIP de Respaldo</h3>
+              <p class="text-xs text-zinc-500">Registra o actualiza tu huella biométrica y NIP personal de 4 dígitos</p>
+            </div>
+            <button type="button" onclick="openAdminRequestModal()"
+                    class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#2B2D31] border border-amber-400 text-[11px] font-extrabold">
+              Solicitar Cambio / Borrado
+            </button>
+          </div>
           <form id="fp-form" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <input id="fp-name" type="text" required placeholder="Nombre completo del funcionario *"
                    class="rounded-xl border border-zinc-300 px-3 py-2 text-sm" />
@@ -615,37 +599,21 @@
               Capturar Huella Celular
             </button>
             <button type="submit" class="py-2.5 px-3 rounded-xl bg-[#D5007F] text-white font-extrabold">
-              Guardar Huella
+              Guardar Mi Huella
             </button>
           </form>
           <p id="fp-status-msg" class="text-[11px] text-zinc-500">Sin huella capturada aún en este formulario.</p>
           <div id="fp-registered-list" class="space-y-1.5 pt-2"></div>
         </div>
 
-        <!-- SOLICITUD DE CAMBIO O BORRADO AL ADMIN (PARA VOCAL Y MÓDULOS) -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
-          <h3 class="text-base font-extrabold text-[#2B2D31]">Solicitar Cambio o Borrado al Administrador</h3>
-          <p class="text-xs text-zinc-500">Envía un aviso directo al Administrador para que modifique o elimine un registro</p>
-          <form id="admin-request-form" class="space-y-2.5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="req-guide" type="text" required placeholder="Folio de Guía (Ej. GUIA-123456)"
-                     class="rounded-xl border border-zinc-300 px-3 py-2 text-xs font-mono-code" />
-              <select id="req-action" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
-                <option value="SOLICITA BORRAR">Solicita Borrar Registro</option>
-                <option value="SOLICITA CAMBIO">Solicita Cambiar / Corregir Datos</option>
-              </select>
-            </div>
-            <input id="req-detail" type="text" required placeholder="Motivo o detalle del cambio solicitado..."
-                   class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-xs" />
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#2B2D31] hover:bg-[#1E1F23] text-white text-xs font-extrabold">
-              Enviar Aviso al Administrador
-            </button>
-          </form>
-          <div id="admin-requests-box" class="space-y-2 pt-2"></div>
+        <!-- BUZÓN DE SOLICITUDES SOLO VISIBLE PARA EL ADMINISTRADOR -->
+        <div id="admin-requests-panel" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-[#2B2D31] space-y-2">
+          <h3 class="text-sm font-extrabold text-[#2B2D31]">Solicitudes de Cambio o Borrado Enviadas al Admin</h3>
+          <div id="admin-requests-box" class="space-y-2"></div>
         </div>
       </section>
 
-      <!-- TAB 5: CONFIGURACIÓN Y CONTROL -->
+      <!-- TAB 5: CONFIG -->
       <section id="tab-config" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-zinc-200 space-y-3">
           <h3 class="text-base font-extrabold text-[#2B2D31]">Cambiar mi Contraseña</h3>
@@ -658,14 +626,12 @@
           </form>
         </div>
 
-        <!-- PANEL EXCLUSIVO ADMINISTRADOR -->
         <div id="admin-users-panel" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-[#2B2D31] space-y-3">
           <h3 class="text-base font-extrabold text-[#2B2D31]">Control Maestro de Usuarios y Módulos (Admin)</h3>
           <p class="text-xs text-zinc-500">Usuarios registrados, adscripción y gestión de contraseñas.</p>
           <div id="admin-users-list" class="space-y-2"></div>
         </div>
       </section>
-
     </main>
 
     <!-- BARRA INFERIOR MÓVIL -->
@@ -693,6 +659,38 @@
         </button>
       </div>
     </nav>
+  </div>
+
+  <!-- VENTANA FLOTANTE: SOLICITAR CAMBIO O BORRADO AL ADMINISTRADOR -->
+  <div id="admin-request-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-zinc-200 space-y-3">
+      <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
+        <div>
+          <h3 class="text-base font-extrabold text-[#2B2D31]">Solicitar Cambio o Borrado al Admin</h3>
+          <p class="text-xs text-zinc-500">Envía un aviso directo al Administrador para modificar o eliminar un registro</p>
+        </div>
+        <button type="button" onclick="closeAdminRequestModal()" class="text-xs font-bold text-zinc-500 hover:text-[#2B2D31]">Cerrar</button>
+      </div>
+
+      <form id="admin-request-form" class="space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="req-guide" type="text" required placeholder="Folio de Guía (Ej. GUIA-123456)"
+                 class="rounded-xl border border-zinc-300 px-3 py-2 text-xs font-mono-code" />
+          <select id="req-action" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-bold">
+            <option value="SOLICITA BORRAR">Solicita Borrar Registro</option>
+            <option value="SOLICITA CAMBIO">Solicita Cambiar / Corregir Datos</option>
+          </select>
+        </div>
+        <input id="req-detail" type="text" required placeholder="Motivo o detalle del cambio solicitado..."
+               class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-xs" />
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAdminRequestModal()" class="px-3 py-2 rounded-xl bg-zinc-200 text-xs font-bold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#2B2D31] hover:bg-[#1E1F23] text-white text-xs font-extrabold">
+            Enviar Aviso al Administrador
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- MODAL DE GUÍA OFICIAL / REPORTE IMPRIMIBLE -->
@@ -741,12 +739,33 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc,
-      onSnapshot, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function importWithRetry(url, retries = 3, delayMs = 700) {
+      let lastErr;
+      for (let i = 0; i <= retries; i++) {
+        try {
+          return await import(url);
+        } catch (err) {
+          lastErr = err;
+          if (i < retries) await sleep(delayMs * (i + 1));
+        }
+      }
+      throw lastErr;
+    }
+
+    const [
+      { initializeApp },
+      { getAuth, signInAnonymously },
+      {
+        getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc,
+        onSnapshot, query, orderBy, serverTimestamp
+      }
+    ] = await Promise.all([
+      importWithRetry("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js"),
+      importWithRetry("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js"),
+      importWithRetry("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js")
+    ]);
 
     const firebaseConfig = {
       apiKey: "AIzaSyAStlpKqtAstCf2huGprr8I3c_OfOCXo94",
@@ -769,6 +788,8 @@
     let html5QrCode = null;
     let tempFpId = null;
     let bioVerifiedLabel = "";
+    let unsubscribers = [];
+    let usersUnsub = null;
 
     const DEFAULT_SYSTEM_USERS = [
       { id: "sys_admin", username: "admin", name: "Administrador Distrital", passwordHash: "admin2026", secret: "distrito03", role: "ADMIN", adscription: "ALL" },
@@ -778,31 +799,156 @@
       { id: "sys_050354", username: "050354", name: "Módulo 050354 (MAC 54)", passwordHash: "050354", secret: "mac54", role: "USER", adscription: "050354" }
     ];
 
-    async function initFirebase() {
-      try {
-        await signInAnonymously(auth);
-        for (const u of DEFAULT_SYSTEM_USERS) {
-          const uRef = doc(db, "macsend_users", u.id);
-          const snap = await getDoc(uRef);
-          if (!snap.exists()) {
-            await setDoc(uRef, u);
-          }
-        }
-        onSnapshot(query(collection(db, "macsend_users")), (snap) => {
+    function setFbStatus(state, text) {
+      const dot = document.getElementById("fb-status-dot");
+      const label = document.getElementById("fb-status-text");
+      if (!dot || !label) return;
+      label.textContent = text;
+      if (state === "ok") {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+      } else if (state === "warn") {
+        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-pulse";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-red-500";
+      }
+    }
+
+    function subscribeUsers() {
+      return onSnapshot(
+        query(collection(db, "macsend_users")),
+        (snap) => {
           usersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           populateRegisteredPeopleSelect();
           renderAdminUsersPanel();
-        });
+          setFbStatus("ok", "Conectado a Firebase (INEtoGo)");
+        },
+        (err) => {
+          console.warn("Stream usuarios reintentando:", err);
+          setFbStatus("warn", "Red móvil inestable · Reintentando...");
+        }
+      );
+    }
 
-        document.getElementById("fb-status-dot").className = "w-2 h-2 rounded-full bg-emerald-500";
-        document.getElementById("fb-status-text").textContent = "Conectado a Firebase (INEtoGo)";
+    async function initFirebase() {
+      setFbStatus("warn", "Conectando a Firebase (macsend)...");
+      try {
+        await signInAnonymously(auth);
+        if (!usersUnsub) {
+          usersUnsub = subscribeUsers();
+        }
+        await Promise.all(
+          DEFAULT_SYSTEM_USERS.map(async (u) => {
+            const uRef = doc(db, "macsend_users", u.id);
+            const snap = await getDoc(uRef);
+            if (!snap.exists()) {
+              await setDoc(uRef, u);
+            }
+          })
+        );
+        setFbStatus("ok", "Conectado a Firebase (INEtoGo)");
       } catch (err) {
         console.error(err);
-        document.getElementById("fb-status-dot").className = "w-2 h-2 rounded-full bg-red-500";
-        document.getElementById("fb-status-text").textContent = "Error al conectar Firebase";
+        setFbStatus("warn", "Cambio de red detectado · Reconectando...");
+        await sleep(1200);
+        if (navigator.onLine) {
+          try {
+            await signInAnonymously(auth);
+            if (!usersUnsub) usersUnsub = subscribeUsers();
+            setFbStatus("ok", "Conectado a Firebase (INEtoGo)");
+            return;
+          } catch (_) {}
+        }
+        setFbStatus("err", "Sin conexión estable · Toca recargar");
       }
     }
+
     initFirebase();
+
+    window.addEventListener("online", () => {
+      if (!auth.currentUser) {
+        initFirebase();
+      } else if (sessionUser && unsubscribers.length === 0) {
+        listenAllData();
+      }
+    });
+
+    // Inicializar al menos un paquete de credenciales al cargar
+    window.addCredentialPackageRow = function(lot = "", prod = "", qty = "") {
+      const container = document.getElementById("cred-packages-container");
+      const index = container.children.length + 1;
+      const isCredActive = document.getElementById("send-category").value === "Credenciales";
+      const row = document.createElement("div");
+      row.className = "cred-package-row p-2.5 rounded-xl bg-white border border-[#D5007F]/30 space-y-2";
+      row.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-[#2B2D31] pkg-label">Paquete #${index}</span>
+          <button type="button" onclick="removeCredentialPackageRow(this)"
+                  class="text-[11px] font-bold text-red-600 hover:text-red-800 ${index === 1 ? "hidden" : ""} pkg-remove">
+            Quitar
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-[#2B2D31] mb-1">Lote *</label>
+            <input type="text" ${isCredActive ? "required" : ""} value="${lot}" placeholder="Ej. LOTE-51A"
+                   class="pkg-lot w-full rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 text-xs font-mono-code" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#2B2D31] mb-1"># de Producción *</label>
+            <input type="text" ${isCredActive ? "required" : ""} value="${prod}" placeholder="Ej. PROD-2026-01"
+                   class="pkg-prod w-full rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 text-xs font-mono-code" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#2B2D31] mb-1">Cantidad Credenciales *</label>
+            <input type="number" min="1" ${isCredActive ? "required" : ""} value="${qty}" placeholder="Ej. 120"
+                   oninput="recalcCredentialsTotal()"
+                   class="pkg-qty w-full rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 text-xs font-mono-code font-bold" />
+          </div>
+        </div>
+      `;
+      container.appendChild(row);
+      refreshCredentialPackageLabels();
+      recalcCredentialsTotal();
+    };
+
+    window.removeCredentialPackageRow = function(btn) {
+      const row = btn.closest(".cred-package-row");
+      if (row) row.remove();
+      refreshCredentialPackageLabels();
+      recalcCredentialsTotal();
+    };
+
+    function refreshCredentialPackageLabels() {
+      const rows = document.querySelectorAll("#cred-packages-container .cred-package-row");
+      rows.forEach((row, idx) => {
+        row.querySelector(".pkg-label").textContent = `Paquete #${idx + 1}`;
+        const rem = row.querySelector(".pkg-remove");
+        if (rem) rem.classList.toggle("hidden", rows.length === 1);
+      });
+    }
+
+    window.recalcCredentialsTotal = function() {
+      let total = 0;
+      document.querySelectorAll("#cred-packages-container .pkg-qty").forEach(inp => {
+        const val = Number(inp.value);
+        if (!isNaN(val) && val > 0) total += val;
+      });
+      const el = document.getElementById("cred-total-qty");
+      if (el) el.textContent = total;
+      return total;
+    };
+
+    function getCredentialPackagesData() {
+      const rows = Array.from(document.querySelectorAll("#cred-packages-container .cred-package-row"));
+      return rows.map((row, idx) => ({
+        packageNumber: idx + 1,
+        lotName: row.querySelector(".pkg-lot").value.trim().toUpperCase(),
+        prodNumber: row.querySelector(".pkg-prod").value.trim().toUpperCase(),
+        qty: Number(row.querySelector(".pkg-qty").value || 0)
+      }));
+    }
+
+    addCredentialPackageRow();
 
     window.switchAuthView = function(view) {
       ["login", "register", "forgot"].forEach(v => {
@@ -814,11 +960,15 @@
       document.getElementById(`auth-tab-${view}`).className = "py-2 rounded-lg bg-[#D5007F] text-white shadow";
     };
 
-    document.getElementById("login-form").addEventListener("submit", (e) => {
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const uname = document.getElementById("login-username").value.trim().toLowerCase();
       const pass = document.getElementById("login-pass").value.trim();
       const errBox = document.getElementById("login-error");
+
+      if (usersList.length === 0 && navigator.onLine) {
+        await initFirebase();
+      }
 
       const found = usersList.find(u => u.username.toLowerCase() === uname && u.passwordHash === pass);
       if (found) {
@@ -826,7 +976,9 @@
         sessionUser = found;
         enterApp();
       } else {
-        errBox.textContent = "Usuario o contraseña incorrectos.";
+        errBox.textContent = usersList.length === 0
+          ? "Aún sincronizando usuarios con la red. Espera 2 segundos o revisa tu conexión."
+          : "Usuario o contraseña incorrectos.";
         errBox.classList.remove("hidden");
       }
     });
@@ -882,6 +1034,8 @@
     });
 
     document.getElementById("btn-logout").addEventListener("click", () => {
+      unsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+      unsubscribers = [];
       sessionUser = null;
       document.getElementById("login-pass").value = "";
       document.getElementById("app-screen").classList.add("hidden");
@@ -925,7 +1079,6 @@
       } else {
         badge.textContent = `PERTENECE A: ${sessionUser.adscription}`;
       }
-      // Solo el nombre de la persona, sin @usuario ni @correo
       sub.textContent = sessionUser.name;
 
       if (sessionUser.adscription && sessionUser.adscription !== "ALL") {
@@ -934,15 +1087,18 @@
 
       if (sessionUser.role === "ADMIN") {
         document.getElementById("admin-users-panel").classList.remove("hidden");
+        document.getElementById("admin-requests-panel").classList.remove("hidden");
         renderAdminUsersPanel();
       } else {
         document.getElementById("admin-users-panel").classList.add("hidden");
+        document.getElementById("admin-requests-panel").classList.add("hidden");
       }
 
       const today = getTodayDateISO();
       document.getElementById("send-date").value = today;
       document.getElementById("send-scheduled-date").value = today;
       populateRegisteredPeopleSelect();
+      renderFingerprints();
       listenAllData();
     }
 
@@ -954,22 +1110,39 @@
     }
 
     function listenAllData() {
-      onSnapshot(query(collection(db, "macsend_shipments"), orderBy("createdAt", "desc")), (snap) => {
-        shipmentsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        updateCountersAndNotifications();
-        renderPendingReceives();
-        renderBitacora();
-      });
+      unsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+      unsubscribers = [];
 
-      onSnapshot(query(collection(db, "macsend_fingerprints")), (snap) => {
-        fingerprintsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderFingerprints();
-      });
+      const u1 = onSnapshot(
+        query(collection(db, "macsend_shipments"), orderBy("createdAt", "desc")),
+        (snap) => {
+          shipmentsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          updateCountersAndNotifications();
+          renderPendingReceives();
+          renderBitacora();
+        },
+        (err) => console.warn("Error stream envíos:", err)
+      );
 
-      onSnapshot(query(collection(db, "macsend_admin_requests"), orderBy("createdAt", "desc")), (snap) => {
-        adminRequestsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAdminRequests();
-      });
+      const u2 = onSnapshot(
+        query(collection(db, "macsend_fingerprints")),
+        (snap) => {
+          fingerprintsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderFingerprints();
+        },
+        (err) => console.warn("Error stream huellas:", err)
+      );
+
+      const u3 = onSnapshot(
+        query(collection(db, "macsend_admin_requests"), orderBy("createdAt", "desc")),
+        (snap) => {
+          adminRequestsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAdminRequests();
+        },
+        (err) => console.warn("Error stream avisos:", err)
+      );
+
+      unsubscribers.push(u1, u2, u3);
     }
 
     function isShipmentForUser(item) {
@@ -1026,6 +1199,23 @@
       }).join("");
     }
 
+    window.resetSendForm = function() {
+      const form = document.getElementById("send-form");
+      if (form) form.reset();
+      document.getElementById("barcode-raw-input").value = "";
+      document.getElementById("cred-packages-container").innerHTML = "";
+      addCredentialPackageRow();
+      selectCategory("Credenciales");
+      setTargetMode("MAC");
+      const today = getTodayDateISO();
+      document.getElementById("send-date").value = today;
+      document.getElementById("send-scheduled-date").value = today;
+      if (sessionUser && sessionUser.adscription && sessionUser.adscription !== "ALL") {
+        document.getElementById("send-origin").value = sessionUser.adscription;
+      }
+      recalcCredentialsTotal();
+    };
+
     window.switchTab = function(tab) {
       ["enviar", "recibir", "bitacora", "huellas", "config"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add("hidden");
@@ -1035,8 +1225,8 @@
       document.getElementById(`nav-${tab}`).classList.add("text-[#D5007F]");
       if (tab === "enviar") {
         const today = getTodayDateISO();
-        document.getElementById("send-date").value = today;
-        document.getElementById("send-scheduled-date").value = today;
+        if (!document.getElementById("send-date").value) document.getElementById("send-date").value = today;
+        if (!document.getElementById("send-scheduled-date").value) document.getElementById("send-scheduled-date").value = today;
       }
     };
 
@@ -1059,9 +1249,9 @@
         }
       });
 
-      document.getElementById("cred-lot").required = (cat === "Credenciales");
-      document.getElementById("cred-prod").required = (cat === "Credenciales");
-      document.getElementById("cred-qty").required = (cat === "Credenciales");
+      document.querySelectorAll("#cred-packages-container .pkg-lot, #cred-packages-container .pkg-prod, #cred-packages-container .pkg-qty").forEach(inp => {
+        inp.required = (cat === "Credenciales");
+      });
       document.getElementById("doc-desc").required = (cat === "Documentos");
       document.getElementById("pkg-qty").required = (cat === "Paqueteria");
       document.getElementById("pkg-desc").required = (cat === "Paqueteria");
@@ -1088,6 +1278,9 @@
       const box = document.getElementById("scanner-container");
       box.classList.remove("hidden");
       try {
+        if (typeof Html5Qrcode === "undefined") {
+          throw new Error("Escáner no cargado");
+        }
         html5QrCode = new Html5Qrcode("qr-reader");
         await html5QrCode.start(
           { facingMode: "environment" },
@@ -1115,12 +1308,16 @@
     function applyBarcode(raw) {
       if (!raw) return;
       selectCategory("Credenciales");
-      const parts = raw.split(/[|,;/	]+/).map(s => s.trim()).filter(Boolean);
-      if (parts[0]) document.getElementById("cred-lot").value = parts[0];
-      if (parts[1]) document.getElementById("cred-prod").value = parts[1];
+      const parts = raw.split(/[|,;/\t]+/).map(s => s.trim()).filter(Boolean);
+      const firstRow = document.querySelector("#cred-packages-container .cred-package-row");
+      if (firstRow) {
+        if (parts[0]) firstRow.querySelector(".pkg-lot").value = parts[0].toUpperCase();
+        if (parts[1]) firstRow.querySelector(".pkg-prod").value = parts[1].toUpperCase();
+        if (parts[5] && !isNaN(parseInt(parts[5]))) firstRow.querySelector(".pkg-qty").value = parseInt(parts[5]);
+      }
       if (parts[3] && ["050351", "050353", "050354", "JUNTA"].includes(parts[3])) document.getElementById("send-origin").value = parts[3];
       if (parts[4] && ["050351", "050353", "050354", "JUNTA"].includes(parts[4])) document.getElementById("send-dest-mac").value = parts[4];
-      if (parts[5] && !isNaN(parseInt(parts[5]))) document.getElementById("cred-qty").value = parseInt(parts[5]);
+      recalcCredentialsTotal();
     }
 
     document.getElementById("btn-parse-barcode").addEventListener("click", () => applyBarcode(document.getElementById("barcode-raw-input").value));
@@ -1159,16 +1356,25 @@
         createdAt: serverTimestamp(),
         lotName: "",
         prodNumber: "",
+        packages: [],
         qty: 0,
         description: "",
         containerType: ""
       };
 
       if (cat === "Credenciales") {
-        payload.lotName = document.getElementById("cred-lot").value.trim().toUpperCase();
-        payload.prodNumber = document.getElementById("cred-prod").value.trim().toUpperCase();
-        payload.qty = Number(document.getElementById("cred-qty").value);
-        payload.description = `Lote ${payload.lotName} · Prod ${payload.prodNumber}`;
+        const pkgs = getCredentialPackagesData();
+        if (pkgs.length === 0 || pkgs.some(p => !p.lotName || !p.prodNumber || p.qty <= 0)) {
+          alert("Completa lote, # de producción y cantidad mayor a 0 en cada paquete de credenciales.");
+          return;
+        }
+        payload.packages = pkgs;
+        payload.lotName = pkgs.map(p => p.lotName).join(", ");
+        payload.prodNumber = pkgs.map(p => p.prodNumber).join(", ");
+        payload.qty = pkgs.reduce((acc, p) => acc + p.qty, 0);
+        payload.description = pkgs.length === 1
+          ? `1 paquete · Lote ${pkgs[0].lotName} · Prod ${pkgs[0].prodNumber} (${pkgs[0].qty})`
+          : `${pkgs.length} paquetes: ` + pkgs.map(p => `Paq #${p.packageNumber} [Lote ${p.lotName} / Prod ${p.prodNumber}: ${p.qty}]`).join(" · ");
       } else if (cat === "Documentos") {
         payload.description = document.getElementById("doc-desc").value.trim();
         payload.qty = Number(document.getElementById("doc-qty").value || 1);
@@ -1180,13 +1386,7 @@
       }
 
       const ref = await addDoc(collection(db, "macsend_shipments"), payload);
-      e.target.reset();
-      const today = getTodayDateISO();
-      document.getElementById("send-date").value = today;
-      document.getElementById("send-scheduled-date").value = today;
-      if (sessionUser.adscription && sessionUser.adscription !== "ALL") {
-        document.getElementById("send-origin").value = sessionUser.adscription;
-      }
+      resetSendForm();
       openSingleGuideModal({ id: ref.id, ...payload });
     });
 
@@ -1233,7 +1433,7 @@
       document.getElementById("rec-guide-title").textContent = `${item.guideCode} · ${item.category}`;
       document.getElementById("rec-details-box").innerHTML = `
         <p><strong>Fecha de Envío:</strong> ${fmtDT(item.sendDateTime)} ${item.scheduledDeliveryDate ? `· <strong>Entrega Programada:</strong> ${item.scheduledDeliveryDate}` : ""}</p>
-        <p><strong>Entregó:</strong> ${item.senderName} · <strong>Cantidad:</strong> ${item.qty}</p>
+        <p><strong>Entregó:</strong> ${item.senderName} · <strong>Cantidad Total:</strong> ${item.qty}</p>
         <p><strong>Detalle:</strong> ${item.description}</p>
       `;
       document.getElementById("rec-datetime").value = getNowISO();
@@ -1267,7 +1467,7 @@
 
     document.getElementById("btn-rec-pin").addEventListener("click", () => {
       const pin = document.getElementById("rec-pin").value.trim();
-      const matchedFp = fingerprintsList.find(f => f.pin === pin);
+      const matchedFp = fingerprintsList.find(f => f.pin === pin && (!f.ownerUsername || f.ownerUsername === sessionUser.username || sessionUser.role === "ADMIN"));
       if (matchedFp) {
         setBioDone(`Huella/NIP (${matchedFp.name})`);
       } else if (pin.length === 4) {
@@ -1401,6 +1601,13 @@
 
     function openSingleGuideModal(item) {
       const destText = item.targetMode === "PERSONA" ? getUserDisplayName(item.destPerson) : `MAC ${item.destMac}`;
+      const pkgRows = Array.isArray(item.packages) && item.packages.length > 0
+        ? `<div class="mt-2 pt-2 border-t border-zinc-200 space-y-1">
+             <p class="font-extrabold text-[11px] text-[#2B2D31]">Desglose de Paquetes (${item.packages.length}):</p>
+             ${item.packages.map(p => `<p class="font-mono-code text-[11px]">• Paquete #${p.packageNumber}: Lote <strong>${p.lotName}</strong> · Prod <strong>${p.prodNumber}</strong> · Cant: <strong>${p.qty}</strong></p>`).join("")}
+           </div>`
+        : "";
+
       document.getElementById("print-area").innerHTML = `
         <div class="border-b-2 border-[#2B2D31] pb-2 flex items-center justify-between">
           <div>
@@ -1414,7 +1621,7 @@
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs bg-zinc-50 p-3 rounded-xl border">
           <div><strong>Apartado:</strong> ${item.category}</div>
-          <div><strong>Cantidad:</strong> ${item.qty}</div>
+          <div><strong>Cantidad Total:</strong> ${item.qty}</div>
           <div><strong>Origen:</strong> ${item.originMac}</div>
           <div><strong>Destino:</strong> ${destText}</div>
           <div><strong>Fecha:</strong> ${fmtDT(item.sendDateTime)}</div>
@@ -1423,6 +1630,7 @@
         </div>
         <div class="text-xs border p-3 rounded-xl">
           <strong>Descripción / Lote / Producción:</strong> ${item.description}
+          ${pkgRows}
         </div>
         <div class="text-xs border p-3 rounded-xl bg-zinc-50 space-y-1">
           <p class="font-extrabold uppercase text-[10px] text-zinc-600">Cierre de Recepción</p>
@@ -1526,6 +1734,7 @@
     document.getElementById("fp-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "macsend_fingerprints"), {
+        ownerUsername: sessionUser.username,
         name: document.getElementById("fp-name").value.trim(),
         pin: document.getElementById("fp-pin").value.trim(),
         credentialId: tempFpId || "PIN-ONLY",
@@ -1533,18 +1742,41 @@
       });
       e.target.reset();
       tempFpId = null;
-      document.getElementById("fp-status-msg").textContent = "Huella guardada en el padrón.";
+      document.getElementById("fp-status-msg").textContent = "Tu huella y NIP quedaron guardados de forma privada.";
     });
 
     function renderFingerprints() {
       const box = document.getElementById("fp-registered-list");
-      box.innerHTML = fingerprintsList.map(fp => `
+      if (!box || !sessionUser) return;
+      const isAdmin = sessionUser.role === "ADMIN";
+      const visibleFps = isAdmin
+        ? fingerprintsList
+        : fingerprintsList.filter(fp => fp.ownerUsername === sessionUser.username);
+
+      if (visibleFps.length === 0) {
+        box.innerHTML = `<p class="text-xs text-zinc-400">Aún no tienes huella o NIP registrado.</p>`;
+        return;
+      }
+
+      box.innerHTML = visibleFps.map(fp => `
         <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between text-xs">
-          <span><strong>${fp.name}</strong> · NIP: <span class="font-mono-code">${fp.pin}</span></span>
+          <span>
+            <strong>${fp.name}</strong>
+            ${isAdmin ? ` · NIP: <span class="font-mono-code font-bold text-[#D5007F]">${fp.pin}</span>` : ` · NIP personal guardado`}
+          </span>
           <span class="px-2 py-0.5 rounded bg-[#FDF2F8] text-[#D5007F] font-bold text-[10px]">Activo</span>
         </div>
       `).join("");
     }
+
+    // VENTANA FLOTANTE SOLICITAR CAMBIO / BORRADO
+    window.openAdminRequestModal = function() {
+      document.getElementById("admin-request-modal").classList.remove("hidden");
+    };
+
+    window.closeAdminRequestModal = function() {
+      document.getElementById("admin-request-modal").classList.add("hidden");
+    };
 
     document.getElementById("admin-request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1556,11 +1788,13 @@
         createdAt: serverTimestamp()
       });
       e.target.reset();
+      closeAdminRequestModal();
       alert("Aviso enviado al Administrador.");
     });
 
     function renderAdminRequests() {
       const box = document.getElementById("admin-requests-box");
+      if (!box || !sessionUser || sessionUser.role !== "ADMIN") return;
       if (adminRequestsList.length === 0) {
         box.innerHTML = `<p class="text-xs text-zinc-400">Sin avisos pendientes.</p>`;
         return;
@@ -1571,9 +1805,7 @@
             <p class="font-extrabold text-[#2B2D31]">${r.action} · ${r.guideCode}</p>
             <p class="text-zinc-700">${r.detail} <span class="text-zinc-500">(${r.fromUser})</span></p>
           </div>
-          ${sessionUser && sessionUser.role === "ADMIN" ? `
-            <button onclick="resolveAdminReq('${r.id}')" class="px-2.5 py-1 rounded bg-[#2B2D31] text-white font-bold text-[10px]">Atendido</button>
-          ` : ""}
+          <button onclick="resolveAdminReq('${r.id}')" class="px-2.5 py-1 rounded bg-[#2B2D31] text-white font-bold text-[10px]">Atendido</button>
         </div>
       `).join("");
     }
