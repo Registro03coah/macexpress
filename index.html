@@ -860,7 +860,7 @@
 
     const DEFAULT_SYSTEM_USERS = [
       { id: "sys_admin", username: "admin", name: "Administrador Distrital", passwordHash: "admin2026", secret: "distrito03", role: "ADMIN", adscription: "ALL" },
-      { id: "sys_vocal", username: "vocal", name: "Vocalía RFE · 03 JDE", passwordHash: "vocal2026", secret: "vocal03", role: "VOCAL", adscription: "ALL" },
+      { id: "sys_vocal", username: "vocal", name: "Iván Chávez Hidalgo", passwordHash: "vocal2026", secret: "vocal03", role: "VOCAL", adscription: "ALL" },
       { id: "sys_050351", username: "050351", name: "Módulo 050351 (MAC 51)", passwordHash: "050351", secret: "mac51", role: "USER", adscription: "050351" },
       { id: "sys_050353", username: "050353", name: "Módulo 050353 (MAC 53)", passwordHash: "050353", secret: "mac53", role: "USER", adscription: "050353" },
       { id: "sys_050354", username: "050354", name: "Módulo 050354 (MAC 54)", passwordHash: "050354", secret: "mac54", role: "USER", adscription: "050354" }
@@ -909,6 +909,8 @@
             const snap = await getDoc(uRef);
             if (!snap.exists()) {
               await setDoc(uRef, u);
+            } else if (u.id === "sys_vocal" && snap.data().name !== u.name) {
+              await updateDoc(uRef, { name: u.name, adscription: u.adscription });
             }
           })
         );
@@ -1173,9 +1175,9 @@
       if (sessionUser.role === "ADMIN") {
         badge.textContent = "ADMIN · SUPERVISIÓN TOTAL";
       } else if (sessionUser.role === "VOCAL") {
-        badge.textContent = "VOCALÍA";
+        badge.textContent = "VOCALÍA · TODAS LAS BITÁCORAS";
       } else {
-        badge.textContent = `PERTENECE A: ${sessionUser.adscription}`;
+        badge.textContent = `USUARIO: ${sessionUser.username} · ${sessionUser.adscription}`;
       }
       sub.textContent = sessionUser.name;
 
@@ -1305,13 +1307,11 @@
       await Promise.all(unread.map(m => updateDoc(doc(db, "macsend_admin_feed", m.id), { read: true })));
     };
 
+    // Vocal y Admin ven todas las bitácoras; los usuarios (USER) solo las de su propio usuario
     function isShipmentForUser(item) {
       if (!sessionUser) return false;
       if (sessionUser.role === "ADMIN" || sessionUser.role === "VOCAL") return true;
-      if (item.targetMode === "PERSONA") {
-        return item.destPerson === sessionUser.username || item.senderUsername === sessionUser.username;
-      }
-      return item.destMac === sessionUser.adscription || item.originMac === sessionUser.adscription;
+      return item.senderUsername === sessionUser.username || item.destPerson === sessionUser.username;
     }
 
     function updateCountersAndNotifications() {
@@ -1767,6 +1767,7 @@
         receiveDateTime: receiveDT,
         courierName: document.getElementById("rec-courier").value.trim(),
         receivedBy: receiverName,
+        receivedByUsername: sessionUser.username,
         bioSeal: bioVerifiedLabel,
         checkinVerified: decision === "ACEPTADO"
       });
@@ -1816,7 +1817,7 @@
       });
 
       if (rows.length === 0) {
-        box.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No hay registros en la bitácora.</p>`;
+        box.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6">No hay registros en la bitácora de tu usuario.</p>`;
         return;
       }
 
@@ -1844,7 +1845,7 @@
 
             <div class="text-xs text-zinc-800 space-y-0.5">
               <p><strong>Detalle:</strong> ${item.description} · <strong>Cantidad:</strong> <span class="font-mono-code font-bold">${item.qty}</span></p>
-              <p><strong>Fecha:</strong> ${fmtDT(item.sendDateTime)} ${item.scheduledDeliveryDate ? `· <strong>Entrega Programada:</strong> ${item.scheduledDeliveryDate}` : ""} (Entregó: ${item.senderName})</p>
+              <p><strong>Fecha:</strong> ${fmtDT(item.sendDateTime)} ${item.scheduledDeliveryDate ? `· <strong>Entrega Programada:</strong> ${item.scheduledDeliveryDate}` : ""} (Entregó: ${item.senderName} · Usuario: <span class="font-mono-code">${item.senderUsername || "---"}</span>)</p>
               ${item.receivedBy ? `<p><strong>Dictamen / Recepción:</strong> ${fmtDT(item.receiveDateTime)} · Cerró: <strong>${item.receivedBy}</strong> (${item.bioSeal || ""})</p>` : ""}
               ${item.receptionNotes ? `<p class="text-amber-950 font-semibold"><strong>Comentarios / Motivo:</strong> ${item.receptionNotes}</p>` : ""}
             </div>
@@ -2141,11 +2142,11 @@
     };
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Comentarios_Recepcion", "Fecha", "Fecha_Programada_Entrega", "Entrego", "Fecha_Recepcion", "Recibio"];
+      const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Comentarios_Recepcion", "Fecha", "Fecha_Programada_Entrega", "Entrego", "Usuario_Envio", "Fecha_Recepcion", "Recibio"];
       const rows = shipmentsList.filter(isShipmentForUser).map(s => [
         s.guideCode, s.status, s.category, s.originMac,
         s.targetMode === "PERSONA" ? getUserDisplayName(s.destPerson) : s.destMac,
-        s.qty, s.description, s.receptionNotes || "", s.sendDateTime, s.scheduledDeliveryDate || "", s.senderName, s.receiveDateTime, s.receivedBy
+        s.qty, s.description, s.receptionNotes || "", s.sendDateTime, s.scheduledDeliveryDate || "", s.senderName, s.senderUsername || "", s.receiveDateTime, s.receivedBy
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
       const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
