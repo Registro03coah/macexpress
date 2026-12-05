@@ -81,28 +81,18 @@
         <!-- SVG Vectorial de Alta Definición del Logo INEtoGo -->
         <div class="flex items-center justify-center mb-2">
           <svg viewBox="0 0 380 86" class="h-14 w-auto" xmlns="http://www.w3.org/2000/svg" aria-label="INEtoGo">
-            <!-- Caja negra/carbón con cinta magenta y estrella blanca -->
             <g transform="translate(8, 10)">
-              <!-- Cuerpo de caja -->
               <path d="M12 18 L52 18 L60 28 L60 54 C60 57 57 60 54 60 L10 60 C7 60 4 57 4 54 L4 28 Z" fill="#2B2D31"/>
-              <!-- Solapa superior y cinta magenta -->
               <path d="M12 18 L52 18 L58 26 L6 26 Z" fill="#D5007F"/>
-              <!-- Estrella / Cinta central blanca -->
               <polygon points="32,16 36,24 44,24 38,29 40,37 32,32 24,37 26,29 20,24 28,24" fill="#FFFFFF"/>
-              <!-- Etiqueta blanca inferior izquierda -->
               <rect x="10" y="48" width="12" height="5" rx="1.5" fill="#FFFFFF" opacity="0.9"/>
-              <!-- Líneas de velocidad magenta a la derecha -->
               <rect x="64" y="20" width="18" height="4" rx="2" fill="#D5007F"/>
               <rect x="68" y="30" width="22" height="4" rx="2" fill="#D5007F"/>
               <rect x="64" y="40" width="14" height="4" rx="2" fill="#D5007F"/>
-              <!-- Flecha diagonal ascendente magenta con borde blanco -->
               <path d="M2 64 L38 43 L32 35 L58 38 L47 61 L41 53 L14 64 Z" fill="#D5007F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
             </g>
-            <!-- Tipografía INE (Carbón Bold) -->
             <text x="106" y="59" font-family="Inter, sans-serif" font-weight="900" font-size="45" letter-spacing="-1.5" fill="#2B2D31">INE</text>
-            <!-- Tipografía to (Gris Oscuro Itálica) -->
             <text x="181" y="59" font-family="Inter, sans-serif" font-weight="500" font-style="italic" font-size="44" letter-spacing="-1" fill="#4A4D53">to</text>
-            <!-- Tipografía Go (Magenta INE Bold Itálica) -->
             <text x="226" y="59" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="46" letter-spacing="-1.5" fill="#D5007F">Go</text>
           </svg>
         </div>
@@ -147,7 +137,7 @@
         </button>
       </form>
 
-      <!-- VISTA 2: REGISTRO DE USUARIO CASADO A MÓDULO / JUNTA -->
+      <!-- VISTA 2: REGISTRO DE USUARIO PERTENECIENTE A MÓDULO / JUNTA -->
       <form id="register-form" class="hidden p-5 space-y-3 bg-white">
         <div>
           <label class="block text-xs font-bold text-[#2B2D31] mb-1">Nombre Completo *</label>
@@ -162,7 +152,7 @@
                    class="w-full rounded-xl border border-zinc-300 px-3 py-2 text-sm font-mono-code focus:border-[#D5007F] focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#2B2D31] mb-1">Adscripción / Casar con *</label>
+            <label class="block text-xs font-bold text-[#2B2D31] mb-1">Pertenece a: *</label>
             <select id="reg-adscription" required class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-2.5 py-2 text-xs font-bold text-[#2B2D31] focus:border-[#D5007F] focus:outline-none">
               <option value="050351">MAC 050351</option>
               <option value="050353">MAC 050353</option>
@@ -247,7 +237,7 @@
           <div class="min-w-0 border-l border-zinc-200 pl-2.5">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span id="header-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#FDF2F8] text-[#D5007F] border border-[#D5007F]/30">
-                MAC 050351
+                PERTENECE A: MAC 050351
               </span>
             </div>
             <p id="header-user-sub" class="text-[11px] font-semibold text-zinc-600 truncate mt-0.5">Usuario activo</p>
@@ -280,7 +270,7 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h3 class="text-base font-extrabold text-[#2B2D31]">Nuevo Envío</h3>
-              <p class="text-xs text-zinc-500">Elige el tipo de envío, destinatario (Módulo o Persona) y genera Guía</p>
+              <p class="text-xs text-zinc-500">Elige el tipo de envío, destinatario (Grupos o Personal Registrado) y genera Guía</p>
             </div>
             <button type="button" id="btn-toggle-scanner" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2B2D31] text-white text-xs font-bold shadow hover:bg-[#1E1F23]">
               <svg class="w-4 h-4 text-[#D5007F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -353,17 +343,17 @@
           </div>
 
           <form id="send-form" class="space-y-3.5">
-            <!-- DESTINATARIO: MÓDULO O PERSONA REGISTRADA -->
+            <!-- DESTINATARIO: GRUPOS O PERSONAL REGISTRADO -->
             <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2.5">
               <label class="block text-xs font-bold text-[#2B2D31]">2. ¿A quién va dirigido el envío? *</label>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" id="target-mode-mac" onclick="setTargetMode('MAC')"
                         class="py-2 px-3 rounded-xl bg-[#2B2D31] text-white text-xs font-extrabold">
-                  A un Módulo (Todos ven)
+                  Grupos
                 </button>
                 <button type="button" id="target-mode-person" onclick="setTargetMode('PERSONA')"
                         class="py-2 px-3 rounded-xl bg-white border border-zinc-300 text-[#2B2D31] text-xs font-extrabold">
-                  A Persona Registrada (Solo ella ve)
+                  Personal Registrado
                 </button>
               </div>
               <input type="hidden" id="send-target-mode" value="MAC" />
@@ -380,7 +370,7 @@
                 </div>
 
                 <div id="target-mac-box">
-                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Módulo Destino</label>
+                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Grupo / Módulo Destino</label>
                   <select id="send-dest-mac" class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-bold text-[#2B2D31]">
                     <option value="050353">MAC 050353</option>
                     <option value="050351">MAC 050351</option>
@@ -390,9 +380,9 @@
                 </div>
 
                 <div id="target-person-box" class="hidden">
-                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Persona Registrada Destinataria</label>
+                  <label class="block text-[11px] font-bold text-zinc-600 mb-1">Personal Registrado Destinatario</label>
                   <select id="send-dest-person" class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-bold text-[#2B2D31]">
-                    <option value="">-- Selecciona persona registrada --</option>
+                    <option value="">-- Selecciona personal registrado --</option>
                   </select>
                 </div>
               </div>
@@ -464,11 +454,16 @@
               </div>
             </div>
 
-            <!-- FECHA/HORA SALIDA Y QUIEN ENTREGA -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- FECHA, FECHA PROGRAMADA DE LA ENTREGA Y QUIEN ENTREGA -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Fecha y Hora de Salida *</label>
-                <input id="send-datetime" type="datetime-local" required
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Fecha *</label>
+                <input id="send-date" type="date" required
+                       class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-mono-code" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#2B2D31] mb-1">Fecha Programada de la Entrega *</label>
+                <input id="send-scheduled-date" type="date" required
                        class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-mono-code" />
               </div>
               <div>
@@ -666,7 +661,7 @@
         <!-- PANEL EXCLUSIVO ADMINISTRADOR -->
         <div id="admin-users-panel" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-[#2B2D31] space-y-3">
           <h3 class="text-base font-extrabold text-[#2B2D31]">Control Maestro de Usuarios y Módulos (Admin)</h3>
-          <p class="text-xs text-zinc-500">Usuarios registrados, su adscripción y gestión de contraseñas.</p>
+          <p class="text-xs text-zinc-500">Usuarios registrados, adscripción y gestión de contraseñas.</p>
           <div id="admin-users-list" class="space-y-2"></div>
         </div>
       </section>
@@ -859,7 +854,7 @@
 
       await addDoc(collection(db, "macsend_users"), newUser);
       e.target.reset();
-      fb.textContent = `¡Cuenta creada! Usuario "${uname}" casado con ${newUser.adscription}. Ya puedes ingresar.`;
+      fb.textContent = `¡Cuenta creada! Usuario "${uname}" pertenece a ${newUser.adscription}. Ya puedes ingresar.`;
       fb.className = "rounded-xl p-2.5 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
       fb.classList.remove("hidden");
     });
@@ -893,6 +888,12 @@
       document.getElementById("auth-screen").classList.remove("hidden");
     });
 
+    function getTodayDateISO() {
+      const n = new Date();
+      n.setMinutes(n.getMinutes() - n.getTimezoneOffset());
+      return n.toISOString().slice(0, 10);
+    }
+
     function getNowISO() {
       const n = new Date();
       n.setMinutes(n.getMinutes() - n.getTimezoneOffset());
@@ -901,7 +902,14 @@
 
     function fmtDT(dt) {
       if (!dt) return "---";
+      if (dt.length === 10) return dt;
       return dt.replace("T", " ") + " hrs";
+    }
+
+    function getUserDisplayName(username) {
+      if (!username) return "";
+      const u = usersList.find(x => x.username === username);
+      return u ? u.name : username;
     }
 
     function enterApp() {
@@ -915,9 +923,10 @@
       } else if (sessionUser.role === "VOCAL") {
         badge.textContent = "VOCALÍA";
       } else {
-        badge.textContent = `CASADO: ${sessionUser.adscription}`;
+        badge.textContent = `PERTENECE A: ${sessionUser.adscription}`;
       }
-      sub.textContent = `${sessionUser.name} (@${sessionUser.username})`;
+      // Solo el nombre de la persona, sin @usuario ni @correo
+      sub.textContent = sessionUser.name;
 
       if (sessionUser.adscription && sessionUser.adscription !== "ALL") {
         document.getElementById("send-origin").value = sessionUser.adscription;
@@ -930,7 +939,9 @@
         document.getElementById("admin-users-panel").classList.add("hidden");
       }
 
-      document.getElementById("send-datetime").value = getNowISO();
+      const today = getTodayDateISO();
+      document.getElementById("send-date").value = today;
+      document.getElementById("send-scheduled-date").value = today;
       populateRegisteredPeopleSelect();
       listenAllData();
     }
@@ -938,8 +949,8 @@
     function populateRegisteredPeopleSelect() {
       const sel = document.getElementById("send-dest-person");
       if (!sel) return;
-      sel.innerHTML = `<option value="">-- Selecciona persona registrada --</option>` +
-        usersList.map(u => `<option value="${u.username}">${u.name} (@${u.username} · ${u.adscription})</option>`).join("");
+      sel.innerHTML = `<option value="">-- Selecciona personal registrado --</option>` +
+        usersList.map(u => `<option value="${u.username}">${u.name} (${u.adscription})</option>`).join("");
     }
 
     function listenAllData() {
@@ -984,7 +995,7 @@
       const relevant = shipmentsList.filter(isShipmentForUser).slice(0, 3);
       notifBox.innerHTML = relevant.map(item => {
         if (item.status === "ENVIADO") {
-          const destinoTxt = item.targetMode === "PERSONA" ? `@${item.destPerson}` : `MAC ${item.destMac}`;
+          const destinoTxt = item.targetMode === "PERSONA" ? getUserDisplayName(item.destPerson) : `MAC ${item.destMac}`;
           return `
             <div class="p-3 rounded-xl bg-blue-50 border-2 border-blue-600 text-blue-950 flex items-center justify-between gap-2 alert-pulse">
               <div class="text-xs">
@@ -1022,7 +1033,11 @@
       });
       document.getElementById(`tab-${tab}`).classList.remove("hidden");
       document.getElementById(`nav-${tab}`).classList.add("text-[#D5007F]");
-      if (tab === "enviar") document.getElementById("send-datetime").value = getNowISO();
+      if (tab === "enviar") {
+        const today = getTodayDateISO();
+        document.getElementById("send-date").value = today;
+        document.getElementById("send-scheduled-date").value = today;
+      }
     };
 
     window.selectCategory = function(cat) {
@@ -1124,7 +1139,7 @@
       const destPerson = document.getElementById("send-dest-person").value;
 
       if (targetMode === "PERSONA" && !destPerson) {
-        alert("Selecciona la persona registrada a quien va dirigido el envío.");
+        alert("Selecciona el personal registrado a quien va dirigido el envío.");
         return;
       }
 
@@ -1138,7 +1153,8 @@
         destPerson: targetMode === "PERSONA" ? destPerson : "",
         senderUsername: sessionUser.username,
         senderName: document.getElementById("send-sender-name").value.trim(),
-        sendDateTime: document.getElementById("send-datetime").value,
+        sendDateTime: document.getElementById("send-date").value,
+        scheduledDeliveryDate: document.getElementById("send-scheduled-date").value,
         status: "ENVIADO",
         createdAt: serverTimestamp(),
         lotName: "",
@@ -1165,7 +1181,9 @@
 
       const ref = await addDoc(collection(db, "macsend_shipments"), payload);
       e.target.reset();
-      document.getElementById("send-datetime").value = getNowISO();
+      const today = getTodayDateISO();
+      document.getElementById("send-date").value = today;
+      document.getElementById("send-scheduled-date").value = today;
       if (sessionUser.adscription && sessionUser.adscription !== "ALL") {
         document.getElementById("send-origin").value = sessionUser.adscription;
       }
@@ -1187,7 +1205,7 @@
       }
 
       box.innerHTML = list.map(item => {
-        const destLabel = item.targetMode === "PERSONA" ? `Persona @${item.destPerson}` : `MAC ${item.destMac}`;
+        const destLabel = item.targetMode === "PERSONA" ? getUserDisplayName(item.destPerson) : `MAC ${item.destMac}`;
         return `
           <div class="p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50/50 flex items-center justify-between gap-3">
             <div class="text-xs space-y-0.5">
@@ -1197,7 +1215,7 @@
                 <span class="font-bold text-zinc-700">· ${item.category}</span>
               </div>
               <p class="font-semibold text-zinc-800">${item.originMac} → ${destLabel} · Cant: <strong>${item.qty}</strong></p>
-              <p class="text-zinc-600">${item.description}</p>
+              <p class="text-zinc-600">${item.description} ${item.scheduledDeliveryDate ? `· Entrega prog.: <strong>${item.scheduledDeliveryDate}</strong>` : ""}</p>
             </div>
             <button onclick="openCheckin('${item.id}')" class="px-3.5 py-2 rounded-xl bg-[#D5007F] hover:bg-[#B00068] text-white text-xs font-extrabold shrink-0">
               Check-In
@@ -1214,8 +1232,9 @@
       document.getElementById("rec-doc-id").value = id;
       document.getElementById("rec-guide-title").textContent = `${item.guideCode} · ${item.category}`;
       document.getElementById("rec-details-box").innerHTML = `
-        <p><strong>Salida:</strong> ${fmtDT(item.sendDateTime)} · <strong>Entregó:</strong> ${item.senderName}</p>
-        <p><strong>Cantidad:</strong> ${item.qty} · <strong>Detalle:</strong> ${item.description}</p>
+        <p><strong>Fecha de Envío:</strong> ${fmtDT(item.sendDateTime)} ${item.scheduledDeliveryDate ? `· <strong>Entrega Programada:</strong> ${item.scheduledDeliveryDate}` : ""}</p>
+        <p><strong>Entregó:</strong> ${item.senderName} · <strong>Cantidad:</strong> ${item.qty}</p>
+        <p><strong>Detalle:</strong> ${item.description}</p>
       `;
       document.getElementById("rec-datetime").value = getNowISO();
       document.getElementById("rec-courier").value = item.senderName || "";
@@ -1323,7 +1342,7 @@
           ? "border-yellow-500 bg-yellow-50/40"
           : "border-red-600 bg-red-50/40";
 
-        const destText = item.targetMode === "PERSONA" ? `Persona @${item.destPerson}` : `MAC ${item.destMac}`;
+        const destText = item.targetMode === "PERSONA" ? getUserDisplayName(item.destPerson) : `MAC ${item.destMac}`;
 
         return `
           <div class="p-3.5 rounded-xl border-2 ${cardStyle} space-y-2">
@@ -1338,7 +1357,7 @@
 
             <div class="text-xs text-zinc-800 space-y-0.5">
               <p><strong>Detalle:</strong> ${item.description} · <strong>Cantidad:</strong> <span class="font-mono-code font-bold">${item.qty}</span></p>
-              <p><strong>Salida:</strong> ${fmtDT(item.sendDateTime)} (Entregó: ${item.senderName})</p>
+              <p><strong>Fecha:</strong> ${fmtDT(item.sendDateTime)} ${item.scheduledDeliveryDate ? `· <strong>Entrega Programada:</strong> ${item.scheduledDeliveryDate}` : ""} (Entregó: ${item.senderName})</p>
               ${item.status === "RECIBIDO" ? `<p><strong>Recepción:</strong> ${fmtDT(item.receiveDateTime)} · Recibió: <strong>${item.receivedBy}</strong> (${item.bioSeal || ""})</p>` : ""}
             </div>
 
@@ -1381,7 +1400,7 @@
     };
 
     function openSingleGuideModal(item) {
-      const destText = item.targetMode === "PERSONA" ? `Persona @${item.destPerson}` : `MAC ${item.destMac}`;
+      const destText = item.targetMode === "PERSONA" ? getUserDisplayName(item.destPerson) : `MAC ${item.destMac}`;
       document.getElementById("print-area").innerHTML = `
         <div class="border-b-2 border-[#2B2D31] pb-2 flex items-center justify-between">
           <div>
@@ -1398,8 +1417,9 @@
           <div><strong>Cantidad:</strong> ${item.qty}</div>
           <div><strong>Origen:</strong> ${item.originMac}</div>
           <div><strong>Destino:</strong> ${destText}</div>
-          <div><strong>Fecha Salida:</strong> ${fmtDT(item.sendDateTime)}</div>
-          <div><strong>Entregó:</strong> ${item.senderName}</div>
+          <div><strong>Fecha:</strong> ${fmtDT(item.sendDateTime)}</div>
+          <div><strong>Fecha Prog. Entrega:</strong> ${item.scheduledDeliveryDate || "---"}</div>
+          <div class="col-span-2"><strong>Entregó:</strong> ${item.senderName}</div>
         </div>
         <div class="text-xs border p-3 rounded-xl">
           <strong>Descripción / Lote / Producción:</strong> ${item.description}
@@ -1421,8 +1441,9 @@
           <td class="py-1.5 font-mono-code font-bold">${i.guideCode}</td>
           <td class="py-1.5 font-bold">${i.status}</td>
           <td class="py-1.5">${i.category}</td>
-          <td class="py-1.5">${i.originMac} → ${i.targetMode === "PERSONA" ? "@" + i.destPerson : i.destMac}</td>
+          <td class="py-1.5">${i.originMac} → ${i.targetMode === "PERSONA" ? getUserDisplayName(i.destPerson) : i.destMac}</td>
           <td class="py-1.5">${i.qty}</td>
+          <td class="py-1.5">${i.scheduledDeliveryDate || "---"}</td>
           <td class="py-1.5">${i.description}</td>
         </tr>
       `).join("");
@@ -1430,12 +1451,12 @@
       document.getElementById("print-area").innerHTML = `
         <div class="border-b-2 border-[#2B2D31] pb-2 mb-3">
           <h3 class="text-lg font-extrabold text-[#2B2D31]">INEtoGo · REPORTE GENERAL DE BITÁCORA · DISTRITO 03</h3>
-          <p class="text-xs text-zinc-600">Generado por: ${sessionUser.name} (@${sessionUser.username})</p>
+          <p class="text-xs text-zinc-600">Generado por: ${sessionUser.name}</p>
         </div>
         <table class="w-full text-left text-[11px]">
           <thead>
             <tr class="border-b-2 border-[#2B2D31]">
-              <th>Guía</th><th>Estado</th><th>Apartado</th><th>Ruta</th><th>Cant.</th><th>Detalle</th>
+              <th>Guía</th><th>Estado</th><th>Apartado</th><th>Ruta</th><th>Cant.</th><th>Entrega Prog.</th><th>Detalle</th>
             </tr>
           </thead>
           <tbody>${rowsHTML}</tbody>
@@ -1528,7 +1549,7 @@
     document.getElementById("admin-request-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "macsend_admin_requests"), {
-        fromUser: `${sessionUser.name} (@${sessionUser.username})`,
+        fromUser: sessionUser.name,
         guideCode: document.getElementById("req-guide").value.trim().toUpperCase(),
         action: document.getElementById("req-action").value,
         detail: document.getElementById("req-detail").value.trim(),
@@ -1577,8 +1598,8 @@
       box.innerHTML = usersList.map(u => `
         <div class="p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-2 text-xs">
           <div>
-            <p class="font-extrabold text-[#2B2D31]">${u.name} <span class="font-mono-code text-[#D5007F]">(@${u.username})</span></p>
-            <p class="text-zinc-600">Casado con: <strong>${u.adscription}</strong> · Rol: <strong>${u.role}</strong> · Clave: <span class="font-mono-code">${u.passwordHash}</span></p>
+            <p class="font-extrabold text-[#2B2D31]">${u.name} <span class="font-mono-code text-[#D5007F]">(${u.username})</span></p>
+            <p class="text-zinc-600">Pertenece a: <strong>${u.adscription}</strong> · Rol: <strong>${u.role}</strong> · Clave: <span class="font-mono-code">${u.passwordHash}</span></p>
           </div>
           <button onclick="adminChangeUserPass('${u.id}', '${u.username}')" class="px-3 py-1.5 rounded-lg bg-[#2B2D31] text-white font-bold">
             Clave
@@ -1589,7 +1610,7 @@
 
     window.adminChangeUserPass = async function(id, uname) {
       if (sessionUser.role !== "ADMIN") return;
-      const np = prompt(`Nueva contraseña para @${uname}:`);
+      const np = prompt(`Nueva contraseña para ${uname}:`);
       if (np && np.trim().length >= 4) {
         await updateDoc(doc(db, "macsend_users", id), { passwordHash: np.trim() });
         alert("Clave actualizada.");
@@ -1597,11 +1618,11 @@
     };
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Fecha_Salida", "Entrego", "Fecha_Recepcion", "Recibio"];
+      const headers = ["Guia", "Estado", "Apartado", "Origen", "Destino", "Cantidad", "Detalle", "Fecha", "Fecha_Programada_Entrega", "Entrego", "Fecha_Recepcion", "Recibio"];
       const rows = shipmentsList.filter(isShipmentForUser).map(s => [
         s.guideCode, s.status, s.category, s.originMac,
-        s.targetMode === "PERSONA" ? "@" + s.destPerson : s.destMac,
-        s.qty, s.description, s.sendDateTime, s.senderName, s.receiveDateTime, s.receivedBy
+        s.targetMode === "PERSONA" ? getUserDisplayName(s.destPerson) : s.destMac,
+        s.qty, s.description, s.sendDateTime, s.scheduledDeliveryDate || "", s.senderName, s.receiveDateTime, s.receivedBy
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
       const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
